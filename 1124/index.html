@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TKW会議：2026年11月24日</title>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic', 'Meiryo', sans-serif; background-color: #ffffff; color: #1f2937; line-height: 1.8; font-size: 16.5px; }
+        .layout { display: flex; min-height: 100vh; }
+        .sidebar { width: 280px; flex-shrink: 0; position: sticky; top: 0; height: 100vh; overflow-y: auto; background-color: #f9fafb; border-right: 1px solid #e5e7eb; display: flex; flex-direction: column; padding: 2rem 0 3rem 0; }
+        .sidebar-label { font-size: 0.7rem; font-weight: 700; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.08em; padding: 0 1.5rem; margin-bottom: 1rem; }
+        .sidebar-links { display: flex; flex-direction: column; }
+        .sidebar-link { display: block; padding: 0.42rem 1.5rem; font-size: 0.78rem; color: #6b7280; text-decoration: none; border-radius: 0.5rem; margin: 0.1rem 0.5rem; transition: background 0.18s, color 0.18s; }
+        .sidebar-link:hover { background-color: #e5e7eb; color: #111827; }
+        .sidebar-link.active { background-color: #ecfdf5; color: #065f46; font-weight: 700; }
+        .sidebar-link.active-purple { background-color: #f5f3ff; color: #6d28d9; font-weight: 700; }
+        .sidebar-card { margin: 1.5rem 1rem 0 1rem; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 1.25rem; font-size: 0.75rem; color: #6b7280; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+        .sidebar-card-title { font-weight: 700; color: #1f2937; font-size: 0.85rem; margin-bottom: 0.6rem; }
+        .sidebar-card-row { display: flex; justify-content: space-between; margin-bottom: 0.35rem; }
+        .sidebar-card-row span:last-child { font-weight: 700; color: #1f2937; }
+        .main { flex: 1; padding: 0 4rem 4rem 4rem; background: #ffffff; min-width: 0; }
+        .page-header { padding: 3.5rem 0 2.5rem 0; margin-bottom: 2.5rem; border-bottom: 1px solid #e5e7eb; }
+        .badge { display: inline-block; padding: 0.2rem 0.75rem; border-radius: 9999px; font-size: 0.78rem; font-weight: 600; background: #f3f4f6; color: #4b5563; margin-bottom: 1rem; letter-spacing: 0.04em; }
+        .page-title { font-size: 2.2rem; font-weight: 800; color: #111827; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 0.75rem; }
+        .page-subtitle { color: #6b7280; font-size: 1rem; font-weight: 500; }
+        .section-card { background: #ffffff; border-radius: 1rem; border: 1px solid #e5e7eb; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); margin-bottom: 2rem; padding: 2.5rem; }
+        .section-card.purple-card { background-color: #f5f3ff; border: 2px solid #7c3aed; }
+        .section-head { display: flex; align-items: center; margin-bottom: 1.75rem; }
+        .section-bar { width: 6px; height: 2rem; border-radius: 9999px; margin-right: 1rem; flex-shrink: 0; }
+        .bar-green { background: #059669; }
+        .bar-gray { background: #6b7280; }
+        .bar-purple { background: #7c3aed; }
+        .section-title { font-size: 1.35rem; font-weight: 700; color: #111827; }
+        .section-title.green { color: #065f46; }
+        .section-title.purple { color: #6d28d9; }
+        .section-intro { color: #6b7280; margin-bottom: 1.5rem; line-height: 1.8; }
+        .sub-heading { font-size: 1rem; font-weight: 700; color: #1f2937; margin: 1.75rem 0 0.75rem 0; }
+        ul.dot-list { list-style: disc; padding-left: 1.5rem; color: #4b5563; }
+        ul.dot-list li { margin-bottom: 0.6rem; line-height: 1.75; }
+        ul.dot-list li::marker { color: #10b981; }
+        ul.dot-list.purple-markers li::marker { color: #7c3aed; }
+        ul.dot-list.gray-markers li::marker { color: #6b7280; }
+        ul.dot-list li strong { color: #111827; }
+        .box-green { border-left: 4px solid #10b981; background: #f0fdf4; padding: 1rem 1.25rem; margin: 1.25rem 0; border-radius: 0 0.5rem 0.5rem 0; }
+        .box-green .box-label { font-size: 0.8rem; font-weight: 700; color: #065f46; margin-bottom: 0.5rem; }
+        .box-blue { border-left: 4px solid #2563eb; background: #eff6ff; padding: 1rem 1.25rem; margin: 1.25rem 0; border-radius: 0 0.5rem 0.5rem 0; }
+        .box-blue .box-label { font-size: 0.8rem; font-weight: 700; color: #1d4ed8; margin-bottom: 0.5rem; }
+        .box-red { border-left: 4px solid #ef4444; background: #fef2f2; padding: 1rem 1.25rem; margin: 1.25rem 0; border-radius: 0 0.5rem 0.5rem 0; }
+        .box-red .box-label { font-size: 0.8rem; font-weight: 700; color: #991b1b; margin-bottom: 0.5rem; }
+        .box-purple { border-left: 4px solid #7c3aed; background: #f5f3ff; padding: 1rem 1.25rem; margin: 1.25rem 0; border-radius: 0 0.5rem 0.5rem 0; }
+        .box-purple .box-label { font-size: 0.8rem; font-weight: 700; color: #6d28d9; margin-bottom: 0.5rem; }
+        .box-gray { border-left: 4px solid #9ca3af; background: #f9fafb; padding: 1rem 1.25rem; margin: 1.25rem 0; border-radius: 0 0.5rem 0.5rem 0; }
+        .box-gray .box-label { font-size: 0.8rem; font-weight: 700; color: #374151; margin-bottom: 0.5rem; }
+        .reporter-badge { display: inline-block; font-size: 0.66rem; font-weight: 700; padding: 0.14rem 0.55rem; border-radius: 9999px; margin-right: 0.4rem; vertical-align: middle; }
+        .reporter-badge.nigo { background: #ecfdf5; color: #065f46; }
+        .reporter-badge.takada { background: #eff6ff; color: #1d4ed8; }
+        .data-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; margin: 1rem 0; }
+        .data-table thead th { background: #f9fafb; padding: 0.55rem 0.9rem; text-align: left; font-weight: 700; color: #374151; border-bottom: 2px solid #e5e7eb; font-size: 0.73rem; letter-spacing: 0.03em; }
+        .data-table tbody td { padding: 0.55rem 0.9rem; border-bottom: 1px solid #f3f4f6; color: #4b5563; vertical-align: top; }
+        .note { font-size: 0.8rem; color: #6b7280; background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 0.5rem; padding: 0.6rem 1rem; margin-top: 0.5rem; }
+        .diagram-wrap { margin: 1.5rem 0; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 1.1rem; overflow-x: auto; }
+        .diagram-title { font-size: 0.85rem; font-weight: 700; color: #374151; margin-bottom: 0.9rem; }
+        .flow-row { display: flex; align-items: stretch; gap: 0.5rem; flex-wrap: wrap; }
+        .flow-box { flex: 1 1 140px; border: 1.5px solid #2563eb; background: #eff6ff; border-radius: 0.6rem; padding: 0.7rem 0.85rem; }
+        .flow-box.red { border-color: #ef4444; background: #fef2f2; }
+        .flow-box.green { border-color: #059669; background: #f0fdf4; }
+        .flow-box.gray { border-color: #9ca3af; background: #f9fafb; }
+        .flow-box.purple { border-color: #7c3aed; background: #faf5ff; }
+        .flow-box h4 { font-size: 0.83rem; font-weight: 700; margin-bottom: 0.3rem; color: #1f2937; }
+        .flow-box p { font-size: 0.74rem; color: #4b5563; line-height: 1.5; margin: 0; }
+        .flow-arrow { display: flex; align-items: center; justify-content: center; color: #9ca3af; font-size: 1.15rem; flex: 0 0 auto; padding: 0 0.15rem; }
+        .flow-plus { display: flex; align-items: center; justify-content: center; color: #6b7280; font-size: 1.1rem; font-weight: 700; flex: 0 0 auto; padding: 0 0.15rem; }
+        .compare-wrap { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin: 1rem 0; }
+        .compare-box { flex: 1 1 150px; border-radius: 0.6rem; padding: 0.9rem 1rem; text-align: center; }
+        .compare-box.low { border: 1.5px solid #9ca3af; background: #f9fafb; }
+        .compare-box.high { border: 1.5px solid #10b981; background: #f0fdf4; }
+        .compare-box .compare-label { font-size: 0.72rem; color: #6b7280; margin-bottom: 0.4rem; }
+        .compare-box .compare-value { font-size: 1.15rem; font-weight: 800; color: #111827; }
+        .compare-arrow { font-size: 1.3rem; color: #9ca3af; flex: 0 0 auto; }
+        .facility-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+        .facility-box { flex: 1 1 150px; border: 1.5px solid #e5e7eb; border-radius: 0.6rem; padding: 0.75rem 0.9rem; }
+        .facility-box.done { border-color: #10b981; background: #f0fdf4; }
+        .facility-box.pending { border-color: #b45309; background: #fffbeb; }
+        .facility-box.wait { border-color: #9ca3af; background: #f9fafb; }
+        .facility-box h4 { font-size: 0.82rem; font-weight: 700; color: #1f2937; margin-bottom: 0.3rem; }
+        .facility-box p { font-size: 0.72rem; color: #4b5563; margin: 0; line-height: 1.5; }
+        .page-footer { margin-top: 4rem; padding: 2.5rem 0; border-top: 1px solid #e5e7eb; text-align: center; font-size: 0.75rem; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.1em; }
+        @media (max-width: 720px) {
+            .flow-row { flex-direction: column; }
+            .flow-arrow, .flow-plus { transform: rotate(90deg); padding: 0.2rem 0; }
+            .compare-wrap { flex-direction: column; }
+            .compare-arrow { transform: rotate(90deg); }
+        }
+        @media (max-width: 768px) {
+            .layout { flex-direction: column; }
+            .sidebar { width: 100%; height: auto; position: relative; border-right: none; border-bottom: 1px solid #e5e7eb; padding: 1.25rem 0 1rem 0; }
+            .sidebar-card { display: none; }
+            .main { padding: 0 1.25rem 3rem 1.25rem; }
+            .page-header { padding: 2rem 0 1.5rem 0; }
+            .page-title { font-size: 1.5rem; }
+            .section-card { padding: 1.5rem; }
+            .sidebar-links { flex-direction: row; flex-wrap: wrap; padding: 0 0.75rem; gap: 0.25rem; }
+            .sidebar-link { margin: 0; padding: 0.3rem 0.7rem; font-size: 0.7rem; }
+            .sidebar-label { padding: 0 1rem; }
+        }
+
+        .src-voice { font-size: 0.74rem; color: #6b7280; font-weight: 600; margin-left: 0.3rem; white-space: nowrap; }
+        .bar-row { display: flex; align-items: center; gap: 0.75rem; margin: 0.5rem 0; }
+        .bar-label { flex: 0 0 190px; font-size: 0.78rem; color: #374151; }
+        .bar-track { flex: 1; background: #f3f4f6; border-radius: 0.4rem; height: 1.6rem; }
+        .bar-fill { height: 100%; border-radius: 0.4rem; background: #2563eb; }
+        .bar-fill.green { background: #10b981; }
+        .bar-fill.red { background: #ef4444; }
+        .bar-fill.gray { background: #9ca3af; }
+        .bar-val { flex: 0 0 170px; font-size: 0.78rem; font-weight: 700; color: #111827; }
+        .tl { border-left: 3px solid #d1d5db; margin: 1rem 0 1rem 0.5rem; padding-left: 1.4rem; }
+        .tl-item { position: relative; margin-bottom: 0.95rem; }
+        .tl-item::before { content: ""; position: absolute; left: -1.95rem; top: 0.5rem; width: 0.75rem; height: 0.75rem; border-radius: 50%; background: #10b981; }
+        .tl-item.red::before { background: #ef4444; }
+        .tl-item.gray::before { background: #9ca3af; }
+        .tl-date { font-weight: 700; font-size: 0.86rem; color: #111827; }
+        .tl-text { font-size: 0.8rem; color: #4b5563; line-height: 1.6; }
+        @media (max-width: 720px) { .bar-row { flex-wrap: wrap; } .bar-label, .bar-val { flex: 1 1 100%; } }
+
+        .sidebar-sublink { display: block; padding: 0.3rem 1.5rem 0.3rem 2.6rem; font-size: 0.72rem; color: #6b7280; text-decoration: none; border-radius: 0.5rem; margin: 0.05rem 0.5rem; transition: background 0.18s, color 0.18s; }
+        .sidebar-sublink:hover { background-color: #f5f3ff; color: #6d28d9; }
+        .jump-link { display: inline-block; font-size: 0.74rem; font-weight: 700; color: #6d28d9; background: #f5f3ff; border: 1px solid #c4b5fd; border-radius: 9999px; padding: 0.12rem 0.7rem; text-decoration: none; margin-left: 0.4rem; white-space: nowrap; }
+        .jump-link:hover { background: #7c3aed; color: #ffffff; }
+        .change-line { font-size: 0.82rem; font-weight: 700; color: #374151; background: #ffffff; border: 1px solid #ddd6fe; border-radius: 0.5rem; padding: 0.45rem 0.9rem; margin: 0.5rem 0 0.9rem 0; }
+        .client-block { background: #ffffff; border: 1px solid #ddd6fe; border-radius: 0.75rem; padding: 0.4rem 1.25rem 0.9rem 1.25rem; margin: 1rem 0; }
+        .client-block .sub-heading { margin-top: 0.9rem; }
+        .step-label { font-size: 0.8rem; font-weight: 700; color: #6d28d9; margin: 0.9rem 0 0.3rem 0; }
+        @media (max-width: 768px) { .sidebar-sublink { margin: 0; padding: 0.3rem 0.7rem; font-size: 0.7rem; } }
+    </style>
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar">
+        <div style="margin:0 0 1.2rem 1rem;"><a href="../" style="display:inline-block; padding:0.2rem 0.75rem; border:1.5px solid #059669; border-radius:9999px; background:#ecfdf5; color:#047857; font-size:0.78rem; font-weight:600; letter-spacing:0.04em; text-decoration:none;">← トップページへ戻る</a></div>
+        <p class="sidebar-label">INDEX / 目次</p>
+        <div class="sidebar-links">
+            <a href="#s1" class="sidebar-link">1. MID</a>
+            <a href="#s2" class="sidebar-link">2. Mooovi</a>
+            <a href="#s3" class="sidebar-link">3. ボーネルンド</a>
+            <a href="#s4" class="sidebar-link">4. 瑞鳳ABP</a>
+            <a href="#s5" class="sidebar-link">5. LINE広告</a>
+            <a href="#s6" class="sidebar-link">6. 広告商品</a>
+            <a href="#s7" class="sidebar-link">7. 新規案件</a>
+            <a href="#s8" class="sidebar-link">8. 来季戦略・全体総括</a>
+            <a href="#s9" class="sidebar-link">9. その他・組織・運営</a>
+            <a href="#s10" class="sidebar-link">10. CODATI</a>
+            <a href="#s10-1" class="sidebar-sublink">10-1 CODATI概要（AI社員）</a>
+            <a href="#s10-2" class="sidebar-sublink">10-2 クライアント別の進捗</a>
+            <a href="#s11" class="sidebar-link">11. アクションアイテム</a>
+            <a href="#s12" class="sidebar-link">12. 参考情報</a>
+        </div>
+        <div class="sidebar-card">
+            <p class="sidebar-card-title">会議情報</p>
+            <div class="sidebar-card-row"><span>会議名:</span><span>TKW社内定例MTG</span></div>
+            <div class="sidebar-card-row"><span>日時:</span><span>2026年11月24日 15:00〜</span></div>
+            <div class="sidebar-card-row"><span>形式:</span><span>原文保存版</span></div>
+        </div>
+    </aside>
+
+    <div class="main">
+        <header class="page-header">
+            <span class="badge">MEETING MINUTES</span>
+            <h1 class="page-title">TKW会議：2026年11月24日</h1>
+            <p class="page-subtitle">Mooovi 本番構成の通し・負荷試験を完了 / ボーネルンド 弊社負担186,300円の回収案・スマレジ連携の検証へ / LINE広告 kintone 43案件・12月は500万円規模の見込み / 瑞鳳 入会日データ36,153件が全件一致 / CODATI 営業案の見直し / 組織再編・オフィス再編の方針　詳細記録</p>
+        </header>
+
+        <div style="display:flex; gap:0.5rem; margin-bottom:2rem; flex-wrap:wrap; align-items:center;">
+            <span class="reporter-badge nigo">新後 報告</span>
+            <span class="reporter-badge takada">高田 報告</span>
+            <span style="font-size:0.78rem; color:#6b7280;">今回提出された報告書です。バッジも注記もない項目は、報告書・音声データ・メモのうち、2つ以上にある内容です。音声データにだけある内容は「（音声データより）」、メモにだけある内容は「（メモより）」と示します。前回の11月17日の定例は、報告書の提出がなく、新後が休みでした。新後の報告書の「先々週の宿題」は、11月10日の確認事項のことです。</span>
+        </div>
+
+        <!-- 1 MID -->
+        <section id="s1" class="section-card">
+            <div class="section-head">
+                <div class="section-bar bar-gray"></div>
+                <h2 class="section-title">1. MID</h2>
+            </div>
+            <p class="section-intro"><strong style="color:#111827;">状況：運用フォローの打合せを打診済みで、先方の回答待ち。</strong><span class="reporter-badge nigo">新後 報告</span></p>
+
+            <p class="sub-heading">(1) Linyの運用フォローの打合せ <span class="reporter-badge nigo">新後 報告</span></p>
+            <ul class="dot-list gray-markers">
+                <li>Linyの運用フォローの打合せを打診済みで、先方の回答待ち。</li>
+                <li>タグ付け、URLクリック測定、絞り込み配信の利用状況と、店長・運用担当者の困りごとを確認する。日程と追加支援の内容は、回答後に整理する。</li>
+            </ul>
+
+            <p class="sub-heading">(2) 11月10日の確認事項 <span class="reporter-badge nigo">新後 報告</span></p>
+            <div style="overflow-x:auto;">
+                <table class="data-table">
+                    <thead><tr><th>11月10日の確認事項</th><th>今回の結果</th><th>残る対応</th></tr></thead>
+                    <tbody>
+                        <tr><td>MID：11月後半の運用フォロー</td><td>打合せを打診済み、先方回答待ち</td><td>日程、利用した機能、追加支援の要否</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 2 Mooovi -->
+        <section id="s2" class="section-card">
+            <div class="section-head">
+                <div class="section-bar bar-green"></div>
+                <h2 class="section-title green">2. Mooovi</h2>
+            </div>
+            <p class="section-intro"><strong style="color:#111827;">状況：本番構成での通し・負荷試験、実LINEでの通し操作、段階負荷テストと監視機能の実装を完了し、本番実装の段階へ進んだ。</strong><span class="reporter-badge nigo">新後 報告</span></p>
+
+            <p class="sub-heading">(1) 試験・監視機能の実装の完了と、本番実装へ</p>
+            <ul class="dot-list">
+                <li>11月14日、本番構成で、通し・負荷試験を実施した。自動テストは2,541件が成功し、失敗・スキップは0件。<span class="reporter-badge nigo">新後 報告</span></li>
+                <li>実LINEでの通し操作も実施し、大きな問題なく、一通りの試験を完了した。<span class="reporter-badge nigo">新後 報告</span></li>
+                <li>11月10日の宿題だった、段階負荷テストと監視機能の実装は、完了した。本番実装の段階へ進んだ。<span class="reporter-badge nigo">新後 報告</span></li>
+                <li>本番実装・施設ごとの切替の具体的な日程と、受入の状況は、今後の確認事項。<span class="reporter-badge nigo">新後 報告</span></li>
+                <li>LINE上での本番を想定した環境の構築と、運用テストを完了した。1人で確認できる範囲では、試験に成功した。さらに段階負荷テストを実施し、想定の5倍の人数・負荷に耐えられる動作環境を確認済み。<span class="src-voice">（音声データより）</span></li>
+            </ul>
+            <div class="diagram-wrap">
+                <p class="diagram-title">試験の完了から、本番実装までの流れ</p>
+                <div class="flow-row">
+                    <div class="flow-box green"><h4>通し・負荷試験</h4><p>11月14日、本番構成。自動テスト2,541件成功</p></div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-box green"><h4>実LINEでの通し操作</h4><p>大きな問題なく完了</p></div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-box green"><h4>段階負荷テスト・監視機能の実装</h4><p>完了</p></div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-box purple"><h4>本番実装・施設ごとの切替</h4><p>具体的な日程は要確認</p></div>
+                </div>
+            </div>
+            <div class="box-red">
+                <p class="box-label">要確認：音声データの見出しと、数字</p>
+                <p style="margin:0; color:#374151;">音声データは、この内容を「LINE広告 インフラ・負荷テスト」の見出しで記録している。内容が、報告書のMoooviの項目（段階負荷テスト、NTAG）と合うため、本章に載せている。「想定の5倍の人数・負荷」は、報告書に記載がない。</p>
+            </div>
+
+            <p class="sub-heading">(2) 施設への案内・NTAG・見積・移行 <span class="reporter-badge nigo">新後 報告</span></p>
+            <div style="overflow-x:auto;">
+                <table class="data-table">
+                    <thead><tr><th>項目</th><th>現在の状況</th><th>次の対応</th></tr></thead>
+                    <tbody>
+                        <tr><td>施設への案内</td><td>11月10日に案内済み。常滑は担当者への転送予定の返信、唐津は窓口経由での案内</td><td>全施設の受領・返答を確認。下関の送信状況は要確認</td></tr>
+                        <tr><td>NTAGの数量・価格</td><td>第一次回答期限は2026年11月30日。初回3枚目以降4,000円／枚は、前回提示した案</td><td>施設別の数量の集約、価格の確定状況を確認</td></tr>
+                        <tr><td>デモ</td><td>提供期限は2026年12月15日</td><td>利用・打合せの状況と、採用の判断を確認</td></tr>
+                        <tr><td>戸田・尼崎の見積</td><td>戸田向けQ-0000000115、尼崎向けQ-0000000114を、メールで送信済み</td><td>先方の回答・受注の状況を確認</td></tr>
+                        <tr><td>戸田の移行・請求</td><td>リザエンからの移行ができるかは、確認済み</td><td>実際の移行日・受入、過去の請求の調整を含む入金の状況を確認</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <ul class="dot-list">
+                <li>タグの必要枚数の一次回答期限を、今月末（11月30日）に設定している。すでに3社から回答を受領した。会議週内（11月27日まで）に、残る対象企業へ状況を確認する予定。<span class="src-voice">（音声データより）</span></li>
+                <li>浜名湖・芦屋の案件は、年明け早期の実装に向けて、スケジュールの調整を優先して進めている。<span class="src-voice">（音声データより）</span></li>
+            </ul>
+            <div class="box-red">
+                <p class="box-label">要確認：音声データの「3社」と「浜名湖・芦屋」</p>
+                <p style="margin:0; color:#374151;">「3社」「浜名湖」「芦屋」が、どの施設・企業か、報告書に記載がない。音声データの記録のまま載せている。</p>
+            </div>
+
+            <p class="sub-heading">(3) リザエンの休止の連絡と、契約条件の確認</p>
+            <ul class="dot-list">
+                <li>上村氏へ、リザエンの休止予定を連絡し、報告・確認を済ませた。来年の段階で解約する可能性も伝え、解約の期限・更新の時期・規約などの詳細を把握した。実際の休止・解約の手続きは、移行の時期とあわせて整理する。<span class="reporter-badge nigo">新後 報告</span></li>
+                <li>解約の可能性が出ていた件について、事前の連絡を完了した。口頭での意思確認の段階ではあるが、解約の手続きに伴う契約上の期限と更新のタイミングは、上村氏を通じて、すべて把握した。順次、意思確認を行い、全体へ共有する。<span class="src-voice">（音声データより）</span></li>
+            </ul>
+
+            <p class="sub-heading">(4) 11月10日の確認事項 <span class="reporter-badge nigo">新後 報告</span></p>
+            <div style="overflow-x:auto;">
+                <table class="data-table">
+                    <thead><tr><th>11月10日の確認事項</th><th>今回の結果</th><th>残る対応</th></tr></thead>
+                    <tbody>
+                        <tr><td>Mooovi：段階負荷テスト・監視機能の実装</td><td>完了。本番構成での通し・負荷試験、実LINEでの通し操作も完了</td><td>本番実装と、施設ごとの切替・受入</td></tr>
+                        <tr><td>Mooovi：NTAGの価格・施設デモ・移行</td><td>案内済み。数量の回答期限は11月30日、デモの提供期限は12月15日。戸田・尼崎の見積は送信済み</td><td>施設別の受領・数量、価格の確定、見積への回答・受注、戸田の実際の移行・入金</td></tr>
+                        <tr><td>上村氏へ、リザエンの休止を連絡</td><td>完了。休止予定の連絡・確認、来年の解約の可能性、解約期限・更新条件の確認まで済み</td><td>実際の休止・解約日、移行時期にあわせた手続き</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 3 ボーネルンド -->
+        <section id="s3" class="section-card">
+            <div class="section-head">
+                <div class="section-bar bar-green"></div>
+                <h2 class="section-title green">3. ボーネルンド</h2>
+            </div>
+            <p class="section-intro"><strong style="color:#111827;">状況：スマレジ売上連携は、12月1日に検証を開始し、12月11日にリリース予定。弊社負担186,300円の回収案は、再検討のうえ、出し直しとなった。</strong></p>
+
+            <p class="sub-heading">(1) スマレジ売上連携：12月1日の検証開始と、12月11日のリリース</p>
+            <ul class="dot-list">
+                <li>スマレジ売上連携は、先行発注済みで、製作中。費用は、税別の原価が336,300円、先方の負担が150,000円、弊社の負担が186,300円。<span class="reporter-badge nigo">新後 報告</span></li>
+                <li>12月1日（月頭）から、自社で検証を開始し、12月11日に本番リリースする予定。店舗側には、営業終了後のテストを依頼し、動作を確認したうえでリリースする。<span class="src-voice">（音声データより）</span></li>
+            </ul>
+            <div style="overflow-x:auto;">
+                <table class="data-table">
+                    <thead><tr><th>工程</th><th>予定</th><th>準備・確認事項</th></tr></thead>
+                    <tbody>
+                        <tr><td>当社の検証</td><td>2026年12月1日〜12月7日</td><td>検証環境・納品の対象・テスト項目・担当の準備</td></tr>
+                        <tr><td>予備修正・最終確認</td><td>2026年12月8日〜12月10日</td><td>不具合の受付・修正・再検証の進め方</td></tr>
+                        <tr><td>本番リリース</td><td>2026年12月11日</td><td>工程の変更の有無、切替・問題が出たときの対応</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="note"><span class="reporter-badge nigo">新後 報告</span> 上の表は新後の報告書の内容。</p>
+            <div class="diagram-wrap">
+                <p class="diagram-title">スマレジ連携の費用の内訳（税別）</p>
+                <div class="compare-wrap">
+                    <div class="compare-box low"><div class="compare-label">原価</div><div class="compare-value">336,300円</div></div>
+                    <div class="compare-arrow">＝</div>
+                    <div class="compare-box low"><div class="compare-label">先方の負担</div><div class="compare-value">150,000円</div></div>
+                    <div class="compare-arrow">＋</div>
+                    <div class="compare-box high"><div class="compare-label">弊社の負担</div><div class="compare-value">186,300円</div></div>
+                </div>
+            </div>
+
+            <p class="sub-heading">(2) 追加の提案・運用への対応</p>
+            <ul class="dot-list">
+                <li><strong>カレンダー改修：</strong>前回は、見積送付済みで、発注待ちだった。追加の確認が発生し、ベンダーの見積書は、会議の翌週中（11月30日〜12月4日）に受領する予定。<span class="reporter-badge nigo">新後 報告</span></li>
+                <li><strong>割引機能（新規の提案）：</strong>クライアントへの提案に向けて、ベンダー側で追加の確認事項が発生している。案件の規模が大きく、大項目が2つに分かれているため、時間がかかっている。見積は、会議の翌週中（11月30日〜12月4日）に受領する予定。<span class="src-voice">（音声データより）</span></li>
+                <li><strong>クーポン機能の別提案：</strong>追加の報告はない。<span class="reporter-badge nigo">新後 報告</span></li>
+                <li><strong>安満遺跡公園店の店頭購入パス：</strong>機能の改修を伴わない、ベンダーとの個別の調整ができるかを、確認中。初回の利用時の売上の二重計上を避ける手順などは、回答待ち。<span class="reporter-badge nigo">新後 報告</span></li>
+                <li>こちらで確認の作業をしてから、実装する。<span class="src-voice">（メモより）</span></li>
+            </ul>
+            <div class="box-red">
+                <p class="box-label">要確認：カレンダー改修と割引機能の記録の違い</p>
+                <p style="margin:0; color:#374151;">報告書は、カレンダー関連で追加の確認が発生し、ベンダーの見積書は翌週中に受領する、としている。音声データは、カレンダー改修を「見積提出済み・クライアントの回答待ち」、追加の確認が発生しているのは「割引機能（新規の提案）」と記録していて、内容が異なる。それぞれの資料の記載のまま載せている。</p>
+            </div>
+
+            <p class="sub-heading">(3) 弊社負担186,300円を、広告案件で回収する案</p>
+            <ul class="dot-list">
+                <li>1月に予定している大型の広告案件「オールスターファン投票サイト」は、グロス400万円。これに対して、媒体別の配分を340万円に調整し、配信効率の改善と費用の回収を図る案。金額は税別。<span class="reporter-badge nigo">新後 報告</span></li>
+                <li>全期間を通じて、結果を見ながら配分・配信量を調整し、効率を最大にする。配分を削る60万円を補う成果を目指す。新規の提案で売上を増やす案よりも、回収できる可能性が高い方法として、社内に提案する。成果の見通しは、現時点の想定。<span class="reporter-badge nigo">新後 報告</span></li>
+                <li>配信の期間中（1月20日頃から約1ヶ月間）は、配信の設定と調整を、日々、細かく行って、配信の効率を高める。これで30万円分の利益（配信費用の枠）を社内で捻出し、186,300円の損金を相殺する計画だった。<span class="src-voice">（音声データより）</span></li>
+                <li>「183600円をどのように回収をしていくか」「通常業務の中に入れ込んでの回収ではなく、創意工夫によって捻出する」<span class="src-voice">（メモより）</span></li>
+            </ul>
+            <div style="overflow-x:auto;">
+                <table class="data-table">
+                    <thead><tr><th>媒体</th><th>当初グロス</th><th>確定配分グロス</th><th>削減額グロス</th><th>捻出利益額</th></tr></thead>
+                    <tbody>
+                        <tr><td>LINE</td><td>200万円</td><td>180万円</td><td>▲20万円</td><td>10万円</td></tr>
+                        <tr><td>Yahoo!ディスプレイ</td><td>60万円</td><td>35万円</td><td>▲25万円</td><td>17.5万円</td></tr>
+                        <tr><td>Yahoo!検索</td><td>40万円</td><td>40万円</td><td>―</td><td>―</td></tr>
+                        <tr><td>X</td><td>40万円</td><td>35万円</td><td>▲5万円</td><td>2.5万円</td></tr>
+                        <tr><td>Instagram</td><td>20万円</td><td>20万円</td><td>―</td><td>―</td></tr>
+                        <tr><td>TikTok</td><td>40万円</td><td>30万円</td><td>▲10万円</td><td>5万円</td></tr>
+                        <tr><td><strong>合計</strong></td><td><strong>400万円</strong></td><td><strong>340万円</strong></td><td><strong>▲60万円</strong></td><td><strong>30万円（報告書の記載）</strong></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="note"><span class="reporter-badge nigo">新後 報告</span> 上の表は新後の報告書の内容。金額は税別。</p>
+            <div class="diagram-wrap">
+                <p class="diagram-title">媒体別の配分（当初グロス → 確定配分グロス）</p>
+                <div class="bar-row"><div class="bar-label">LINE</div><div class="bar-track"><div class="bar-fill" style="width:90%;"></div></div><div class="bar-val">200万円 → 180万円</div></div>
+                <div class="bar-row"><div class="bar-label">Yahoo!ディスプレイ</div><div class="bar-track"><div class="bar-fill" style="width:17.5%;"></div></div><div class="bar-val">60万円 → 35万円</div></div>
+                <div class="bar-row"><div class="bar-label">Yahoo!検索</div><div class="bar-track"><div class="bar-fill gray" style="width:20%;"></div></div><div class="bar-val">40万円（変更なし）</div></div>
+                <div class="bar-row"><div class="bar-label">X</div><div class="bar-track"><div class="bar-fill" style="width:17.5%;"></div></div><div class="bar-val">40万円 → 35万円</div></div>
+                <div class="bar-row"><div class="bar-label">Instagram</div><div class="bar-track"><div class="bar-fill gray" style="width:10%;"></div></div><div class="bar-val">20万円（変更なし）</div></div>
+                <div class="bar-row"><div class="bar-label">TikTok</div><div class="bar-track"><div class="bar-fill" style="width:15%;"></div></div><div class="bar-val">40万円 → 30万円</div></div>
+                <p class="note" style="margin-top:0.6rem;">棒の長さは、確定配分グロスを、LINEの当初グロス（200万円）を100%として表している。</p>
+            </div>
+            <div class="box-red">
+                <p class="box-label">要確認：金額の数字</p>
+                <ul class="dot-list" style="margin-bottom:0;">
+                    <li>捻出利益は、明細の合計が35万円（10万＋17.5万＋2.5万＋5万）で、合計欄と本文の30万円と、5万円の差がある。音声データは、30万円と記録している。明細・合計と算出の根拠は、確認待ち。現時点では回収案で、確定した利益・回収の実績とは分けて載せている。</li>
+                    <li>弊社の負担は、報告書と音声データが186,300円、メモが「183600円」と記載している。</li>
+                    <li>音声データは、「グロス400万円・配信費用実質200万円」と記録している。報告書の表は、グロスの内訳のみで、配信費用の記載がない。</li>
+                </ul>
+            </div>
+
+            <p class="sub-heading">(4) 回収案についての経営側の見直しと、今後の対応 <span class="src-voice">（音声データより）</span></p>
+            <ul class="dot-list">
+                <li>この回収案は、そのままでは採用されず、再検討して出し直すことになった。経営側から、次の点が示された。</li>
+                <li><strong>通常の業務との区別：</strong>受注済みの案件で、配信の効率化や運用の改善によって利益を最大にし、顧客と会社に還元することは、日頃行う通常の業務にあたる。損金の補填とは、分けて考える。</li>
+                <li><strong>確定済みの契約の数字の調整：</strong>すでに確定しているグロス400万円・配信費200万円の契約の中で、利益率を調整しても、顧客への提供価値も、自社の利益も増えない。「社員を1ヶ月休ませて、給与18万円を削減するのと、結果が同じ」という例えが出た。</li>
+                <li><strong>求められる経営感覚：</strong>ミスや損金が出たときは、顧客に新しい価値の提案を行い、追加の予算（売上）を、+15万〜30万円ほど上乗せして獲得する。または、本当の新規売上をつくる。顧客の成果と自社の売上を、ともに広げる交渉が必要。</li>
+                <li><strong>選択肢の用意：</strong>会議や提案には、相手（顧客、上司など）の反応や懸念を、事前に複数の角度から想定し、2つ以上の選択肢・代替案を用意して臨む。</li>
+                <li><strong>今後の対応：</strong>内部の数字の調整ではなく、顧客と会社の両方にプラスとなる、追加の提案と回収のプランを、急いで再構築し、出し直す。</li>
+            </ul>
+            <div class="diagram-wrap">
+                <p class="diagram-title">回収案の方向の比較</p>
+                <div class="compare-wrap">
+                    <div class="compare-box low"><div class="compare-label">当初の案</div><div class="compare-value" style="font-size:0.95rem;">確定済みの案件の中で、配分と配信を調整して、30万円分の利益を捻出</div></div>
+                    <div class="compare-arrow">→</div>
+                    <div class="compare-box high"><div class="compare-label">求められた方向</div><div class="compare-value" style="font-size:0.95rem;">顧客に追加の提案をして、+15万〜30万円の予算（売上）を獲得。または新規の売上をつくる</div></div>
+                </div>
+            </div>
+
+            <p class="sub-heading">(5) 11月10日の確認事項 <span class="reporter-badge nigo">新後 報告</span></p>
+            <div style="overflow-x:auto;">
+                <table class="data-table">
+                    <thead><tr><th>11月10日の確認事項</th><th>今回の結果</th><th>残る対応</th></tr></thead>
+                    <tbody>
+                        <tr><td>ボーネルンド：製作の進捗・12月11日の工程</td><td>先行発注済み・製作中。12月1日〜7日に検証、8日〜10日に修正、11日にリリースの予定</td><td>検証環境・対象・担当・切替の手順の準備</td></tr>
+                        <tr><td>ボーネルンド：追加の提案と費用の回収</td><td>カレンダー関連は、追加の確認が発生し、ベンダー見積を翌週に受領予定。弊社負担186,300円を、広告案件で回収する案を提示</td><td>追加の提案・発注の状況、回収案の利益額・根拠を確認。クーポン機能の別提案は、追加の報告なし</td></tr>
+                        <tr><td>ボーネルンドの売上の確認</td><td>今回の追加の報告なし</td><td>前回の確認事項を継続</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 4 瑞鳳ABP -->
+        <section id="s4" class="section-card">
+            <div class="section-head">
+                <div class="section-bar bar-green"></div>
+                <h2 class="section-title green">4. 瑞鳳ABP</h2>
+            </div>
+            <p class="section-intro"><strong style="color:#111827;">状況：入会日付き会員データのAWSへの取込・照合を完了。9店舗36,153件が、全件一致した。</strong><span class="reporter-badge nigo">新後 報告</span></p>
+
+            <p class="sub-heading">(1) 入会日付き会員データのAWSへの取込・照合 <span class="reporter-badge nigo">新後 報告</span></p>
+            <ul class="dot-list">
+                <li>11月11日01:00に開始した定時処理で、会員マスターの取込が成功し、処理全体も正常に終了した。</li>
+                <li>9店舗36,153件について、原本のCSVと、AWSの取込前後のデータベースで、会員キー・入会日が全件一致した。欠落・余分・重複・日付の不一致は、0件。</li>
+                <li>既存の来店回数・年齢区分・会員レベルなどの算出式は、変更していない。</li>
+                <li>前日の原本にあり、当日の原本にない4会員は、取込漏れではなく、原本側の差分として残している。理由は要確認。</li>
+                <li>CODATIでの入会日の読取・同期・表示は、清の担当の範囲。AWS側の完了とは分けて、結果を確認する。<a class="jump-link" href="#s10-1">第10章（CODATI）へ</a></li>
+            </ul>
+            <div class="diagram-wrap">
+                <p class="diagram-title">照合の結果（原本CSV と AWSの取込前後のデータベース）</p>
+                <div class="compare-wrap">
+                    <div class="compare-box high"><div class="compare-label">対象</div><div class="compare-value">9店舗・36,153件</div></div>
+                    <div class="compare-box high"><div class="compare-label">会員キー・入会日</div><div class="compare-value">全件一致</div></div>
+                    <div class="compare-box high"><div class="compare-label">欠落・余分・重複・日付の不一致</div><div class="compare-value">0件</div></div>
+                    <div class="compare-box low"><div class="compare-label">原本側の差分（前日にあり、当日にない）</div><div class="compare-value">4会員（理由は要確認）</div></div>
+                </div>
+            </div>
+
+            <p class="sub-heading">(2) 補助金の申請・従業員名簿・研修</p>
+            <ul class="dot-list">
+                <li>さいたまDX導入支援補助金（結果：11月中）。<span class="reporter-badge takada">高田 報告</span></li>
+                <li>補助金の申請の手続きが進んでいる。会議週内（11月27日まで）に結論が出る見込み（約300万円規模、補助率1/2、補助金の申請のサポート費は約20万円）。<span class="src-voice">（音声データより）</span></li>
+                <li>従業員名簿の作成と、研修の受入への対応を、並行して実施している。<span class="src-voice">（音声データより）</span></li>
+                <li>「研修システムと」<span class="src-voice">（メモより）</span></li>
+            </ul>
+            <div class="box-red">
+                <p class="box-label">要確認：音声データの表記と、金額</p>
+                <ul class="dot-list" style="margin-bottom:0;">
+                    <li>音声データは、この件を「随方氏案件」と記録している。瑞鳳の件として載せている。</li>
+                    <li>「約300万円規模」が、補助金の額か、事業の規模かは、資料から判断できない。音声データの記録のまま載せている。</li>
+                    <li>メモの「研修システムと」は、文が途中で終わっている。原文のまま載せている。</li>
+                </ul>
+            </div>
+
+            <p class="sub-heading">(3) 11月10日の確認事項 <span class="reporter-badge nigo">新後 報告</span></p>
+            <div style="overflow-x:auto;">
+                <table class="data-table">
+                    <thead><tr><th>11月10日の確認事項</th><th>今回の結果</th><th>残る対応</th></tr></thead>
+                    <tbody>
+                        <tr><td>瑞鳳：入会日の取込・9店舗の照合</td><td>AWS側は完了。36,153件のキー・入会日が全件一致</td><td>CODATI側の読取・同期・表示は、清の担当の範囲で確認。原本の差分4件の理由を確認</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 5 LINE広告 -->
+        <section id="s5" class="section-card">
+            <div class="section-head">
+                <div class="section-bar bar-green"></div>
+                <h2 class="section-title green">5. LINE広告</h2>
+            </div>
+            <p class="section-intro"><strong style="color:#111827;">状況：11月24日現在の累計は140件（前週比17件増）。kintoneは43案件・グロス1,760,000円を受け付け、12月は売上500万円規模を見込む。</strong></p>
+
+            <p class="sub-heading">(1) 11月の売上傾向と、12月の見込み</p>
+            <ul class="dot-list">
+                <li>11月24日現在の累計は140件（前週比17件増）。</li>
+                <li>11月の売上予測は、400万円程度（前月並み）。例年の季節的な傾向（11月の落ち込み）に沿った着地の見込みで、クライアント側の感触は良好。</li>
+                <li>12月は、例年の受注への期待と、新規開拓した店舗の受注が見込める。大型の本部案件の獲得・継続により、売上500万円規模（500万円超）への到達を見込む。</li>
+                <li>10月の売上に伴う、配信原価の調査は、未着手。会議週内（11月27日まで）に作業する。<span class="reporter-badge takada">高田 報告</span></li>
+                <li>一広側との取り組みでは、10月後半〜11月以降の配信結果で、CTRの改善が出ている。レポートの報告を通じて、再受注を促していく。<span class="reporter-badge takada">高田 報告</span></li>
+            </ul>
+            <div class="diagram-wrap">
+                <p class="diagram-title">11月の売上予測の記録と、12月の見込み</p>
+                <div class="compare-wrap">
+                    <div class="compare-box low"><div class="compare-label">11月の予測（高田の報告）</div><div class="compare-value" style="font-size:0.95rem;">400万円程度（前月並み）</div></div>
+                    <div class="compare-box low"><div class="compare-label">11月の予測（音声データ）</div><div class="compare-value" style="font-size:0.95rem;">400万円台後半の規模</div></div>
+                    <div class="compare-arrow">→</div>
+                    <div class="compare-box high"><div class="compare-label">12月の見込み</div><div class="compare-value" style="font-size:0.95rem;">500万円規模（500万円超）</div></div>
+                </div>
+            </div>
+            <div class="box-red">
+                <p class="box-label">要確認：11月の売上予測の表現の違い</p>
+                <p style="margin:0; color:#374151;">高田の報告書は「400万円程度（前月並みを予想）」、音声データは「前月並み・前年同月並み（売上400万円台後半の規模）」と記録していて、表現が異なる。それぞれの資料の記載のまま載せている。メモは「140件」「12月 500万」のみ。</p>
+            </div>
+
+            <p class="sub-heading">(2) 12月の受注案件</p>
+            <ul class="dot-list">
+                <li><strong>マルハン西日本：</strong>12月〜2月（3か月）、西日本（大阪南エリア・9店舗）の合同キャンペーン企画を受注（40万円／月）。2月まではGPS配信で、次回以降はBeacon配信へつなげる。ビーコン未設置の店は、GPS配信で先行してスタートし、2月以降に順次、ビーコンへ切り替える予定。</li>
+                <li><strong>オータグループ（関東・東海の16店舗、沖縄を除く）：</strong>4店舗ほどアカウントはあるが、どの店舗も、久しく発注がない状態だった。今回、改めて本部へ営業し、全店舗にビーコンを設置して発注営業を実行する。ビーコンの接触確認を経て、約1年ぶりに再開する。12月の配信の受注に向けて、最終調整中。</li>
+                <li><strong>ヒノマル：</strong>過去4か月のキャンペーンデータを、月別のランキング表で報告した。月別のレポートが高く評価され、4か月の実績を踏まえて、12月もキャンペーンの継続が決まった。キャンペーンの継続受注に活かしてもらう。</li>
+                <li><strong>ARROW泉北店（大阪）：</strong>新規の受注。12月のキャンペーン（23日間／23万円）。<span class="reporter-badge takada">高田 報告</span></li>
+                <li><strong>平川商事：</strong>関東での配信実績に続き、関西（大阪）エリアで初となる12月のキャンペーンを実施する。<span class="src-voice">（音声データより）</span></li>
+            </ul>
+            <div style="overflow-x:auto;">
+                <table class="data-table">
+                    <thead><tr><th>案件</th><th>内容</th><th>配信の方式・状況</th></tr></thead>
+                    <tbody>
+                        <tr><td>マルハン西日本</td><td>12月〜2月、大阪南エリア・9店舗、40万円／月</td><td>2月までGPS配信、次回以降Beacon配信</td></tr>
+                        <tr><td>ARROW泉北店（大阪）</td><td>12月、23日間・23万円</td><td>新規の受注</td></tr>
+                        <tr><td>オータグループ</td><td>関東・東海の16店舗（沖縄を除く）</td><td>ビーコン設置と、全店舗への発注営業、最終調整中</td></tr>
+                        <tr><td>ヒノマル</td><td>12月もキャンペーンを継続</td><td>月別のレポートが高評価</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="note"><span class="reporter-badge takada">高田 報告</span> 上の表は高田の報告書の内容。</p>
+            <div class="diagram-wrap">
+                <p class="diagram-title">マルハン西日本：GPS配信からBeacon配信へ</p>
+                <div class="flow-row">
+                    <div class="flow-box green"><h4>12月〜2月</h4><p>GPS配信で先行スタート（ビーコン未設置の店）</p></div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-box purple"><h4>2月以降</h4><p>順次、ビーコンへ切り替え</p></div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-box gray"><h4>次回以降</h4><p>Beacon配信へつなげる</p></div>
+                </div>
+            </div>
+            <div class="box-red">
+                <p class="box-label">要確認：音声データの表記と、金額の読み方</p>
+                <ul class="dot-list" style="margin-bottom:0;">
+                    <li>音声データは、マルハン西日本を「マルハ西日本」、オータグループを「太田グループ」、ヒノマルを「日の丸」と記録している。報告書の表記に合わせて載せている。</li>
+                    <li>音声データは、マルハン西日本を「月40万円×9店舗」と記録している。報告書は「大阪南エリア9店舗の合同キャンペーン企画（40万円／月）」で、40万円が全体の月額か、1店舗あたりかは、読み方が異なる。報告書の記載を主に載せている。</li>
+                    <li>音声データの「平川商事」が、報告書の「ARROW泉北店」と同じ案件かは、資料から判断できない。報告書の案件と、音声データの案件を、別々に載せている。</li>
+                    <li>音声データの「約1年ぶり」「全30数店舗中16店舗」は、報告書に記載がない。</li>
+                </ul>
+            </div>
+
+            <p class="sub-heading">(3) 新規開拓のサポート <span class="reporter-badge takada">高田 報告</span></p>
+            <ul class="dot-list">
+                <li>ビーコンの設置（新規）：ザ シティ／ベルシティ相模大野店、パーラースーパーセブン新中野店、マルハン西日本（大阪南エリア）、阿佐ヶ谷オーシャン　等。</li>
+                <li>配信シミュレーション：オメガ京都向日1166店。</li>
+            </ul>
+
+            <p class="sub-heading">(4) 発注システム（kintone）の運用</p>
+            <ul class="dot-list">
+                <li>11月10日から、実際の注文をkintoneで受け付けている。旧Googleフォームは閉鎖済み。<span class="reporter-badge nigo">新後 報告</span></li>
+                <li>kintone側の設定が完了すると、LINEヤフーの広告プラットフォーム側へ、自動で設定される。案件管理のシステムも稼働しており、一広側と共有済み。<span class="reporter-badge takada">高田 報告</span></li>
+                <li>kintoneの標準画面を直接操作するのではなく、社内で別に構築した管理画面に、担当者を招待して運用している。使い勝手は、「慣れてしまえば使い勝手が良く問題なし」との評価。</li>
+                <li>残る課題は、リスティング領域での、進め方の整理・調整のみ。<span class="src-voice">（音声データより）</span></li>
+                <li>これまでに43案件・グロス1,760,000円を受け付けた。入稿の対象の案件は、すべて自動入稿済み。自動入稿の予定日を待つ3件と、キャンセル1件は、下の表のとおり、別に管理している。<span class="reporter-badge nigo">新後 報告</span></li>
+            </ul>
+            <div style="overflow-x:auto;">
+                <table class="data-table">
+                    <thead><tr><th>状態</th><th>件数</th><th>グロス</th></tr></thead>
+                    <tbody>
+                        <tr><td>入稿待ち（自動入稿の予定日待ち）</td><td>3</td><td>¥280,000</td></tr>
+                        <tr><td>審査中</td><td>1</td><td>¥42,858</td></tr>
+                        <tr><td>配信待ち</td><td>4</td><td>¥140,000</td></tr>
+                        <tr><td>配信中</td><td>2</td><td>¥90,000</td></tr>
+                        <tr><td>計測中</td><td>29</td><td>¥1,132,142</td></tr>
+                        <tr><td>レポート待ち</td><td>3</td><td>¥75,000</td></tr>
+                        <tr><td>キャンセル</td><td>1</td><td>¥0</td></tr>
+                        <tr><td><strong>合計</strong></td><td><strong>43</strong></td><td><strong>¥1,760,000</strong></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="note"><span class="reporter-badge nigo">新後 報告</span> 上の表は新後の報告書の内容。</p>
+            <div class="diagram-wrap">
+                <p class="diagram-title">状態別のグロス（計測中の¥1,132,142を100%として表示）</p>
+                <div class="bar-row"><div class="bar-label">入稿待ち（3件）</div><div class="bar-track"><div class="bar-fill gray" style="width:24.7%;"></div></div><div class="bar-val">¥280,000</div></div>
+                <div class="bar-row"><div class="bar-label">審査中（1件）</div><div class="bar-track"><div class="bar-fill gray" style="width:3.8%;"></div></div><div class="bar-val">¥42,858</div></div>
+                <div class="bar-row"><div class="bar-label">配信待ち（4件）</div><div class="bar-track"><div class="bar-fill gray" style="width:12.4%;"></div></div><div class="bar-val">¥140,000</div></div>
+                <div class="bar-row"><div class="bar-label">配信中（2件）</div><div class="bar-track"><div class="bar-fill" style="width:7.9%;"></div></div><div class="bar-val">¥90,000</div></div>
+                <div class="bar-row"><div class="bar-label">計測中（29件）</div><div class="bar-track"><div class="bar-fill" style="width:100%;"></div></div><div class="bar-val">¥1,132,142</div></div>
+                <div class="bar-row"><div class="bar-label">レポート待ち（3件）</div><div class="bar-track"><div class="bar-fill gray" style="width:6.6%;"></div></div><div class="bar-val">¥75,000</div></div>
+                <div class="bar-row"><div class="bar-label">キャンセル（1件）</div><div class="bar-track"><div class="bar-fill red" style="width:0.5%;"></div></div><div class="bar-val">¥0</div></div>
+            </div>
+
+            <p class="sub-heading">(5) 発注システムの課題（会議週内に確認と改善） <span class="reporter-badge takada">高田 報告</span></p>
+            <ul class="dot-list">
+                <li>①発注（発注メール）時の確認アラート。</li>
+                <li>②売上・配信費用の管理。</li>
+                <li>③発注依頼 → FormBridge → 配信設計の依頼、のプロセスで、メールの受信に不具合（エラー表示）がある。</li>
+                <li>④発注依頼からのURL発行の自動化。</li>
+                <li>先日の課題①②は、クリアした。</li>
+            </ul>
+            <div class="box-red">
+                <p class="box-label">要確認：課題の番号と、メモの記載</p>
+                <ul class="dot-list" style="margin-bottom:0;">
+                    <li>報告書の「先日の課題①②はクリア」が、今回の課題①〜④の番号と同じものか、資料から判断できない。報告書の記載のまま載せている。</li>
+                    <li>メモの「LINE入力　キントーン以外の管理画面を一広と共有」は、上の管理画面の運用を指すと思われるが、記載だけでは意味を断定できない。メモの原文のまま載せている。</li>
+                </ul>
+            </div>
+
+            <p class="sub-heading">(6) 平和島の配信：初動のクリック効率が良好</p>
+            <ul class="dot-list">
+                <li>配信の初日、10時17分頃の数値は、表示11,715回、クリック134件、CTR 1.14%。7月の配信の全期間の平均を比較の基準とし、順調な滑り出し。11月26日の中間報告で、その後の効率と消化の状況を確認する。<span class="reporter-badge nigo">新後 報告</span></li>
+                <li>新しいプラットフォームでの配信で、表示回数が大きく伸び、それに連動して、クリック数・CTRも向上した。目標としていたCTR 1.0%超え（1.x%台）を達成した。今後、好調な要因の分析と、再現性の確保に向けた検証を続ける。<span class="src-voice">（音声データより）</span></li>
+                <li>「インララクティブではなく　クリック数と表示数が上がってきている　こちらは検証をしている」<span class="src-voice">（メモより）</span></li>
+            </ul>
+            <div class="diagram-wrap">
+                <p class="diagram-title">平和島：配信の初日（10時17分頃）の数値</p>
+                <div class="flow-row">
+                    <div class="flow-box green"><h4>表示回数</h4><p>11,715回</p></div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-box green"><h4>クリック</h4><p>134件</p></div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-box purple"><h4>CTR</h4><p>1.14%（目標の1.0%超え）</p></div>
+                </div>
+            </div>
+            <div class="box-red">
+                <p class="box-label">要確認：メモの文言</p>
+                <p style="margin:0; color:#374151;">メモの「インララクティブ」は、意味が判断できない（「インタラクティブ」の聞き違いか、資料からは不明）。メモの原文のまま載せている。</p>
+            </div>
+
+            <p class="sub-heading">(7) AUTORO（オートロ）：広告入稿用URL発行の自動化</p>
+            <ul class="dot-list">
+                <li>広告入稿用のURL発行の自動化について、飯海氏へ連絡済み。先方の社内検討のあとの回答を待っている。回答後に、対象・担当・着手日を整理する。<span class="reporter-badge nigo">新後 報告</span></li>
+                <li>先方の社内検討のあとの連絡待ちの状態で、リマインドの連絡をする予定。<span class="src-voice">（音声データより）</span></li>
+            </ul>
+            <div class="box-red">
+                <p class="box-label">要確認：音声データの「ゆさん業務改善」</p>
+                <p style="margin:0; color:#374151;">音声データは、この項目を「システム運用・開発追加対応（ゆさん業務改善等）」「ゆさん業務改善の広告入稿URL自動化」と記録している。内容が、報告書の飯海氏（AUTORO）の項目と合うため、飯海氏の項目として載せている。</p>
+            </div>
+
+            <p class="sub-heading">(8) 年末進行</p>
+            <ul class="dot-list">
+                <li>年末年始の配信を含む入稿の締切は、12月18日まで。LINE／Yahoo!の年末年始休暇は、12月29日〜1月4日。<span class="reporter-badge takada">高田 報告</span></li>
+                <li>年末進行に伴い、スケジュールの前倒しの管理を進める。<span class="src-voice">（音声データより）</span></li>
+            </ul>
+
+            <p class="sub-heading">(9) 11月10日の確認事項 <span class="reporter-badge nigo">新後 報告</span></p>
+            <div style="overflow-x:auto;">
+                <table class="data-table">
+                    <thead><tr><th>11月10日の確認事項</th><th>今回の結果</th><th>残る対応</th></tr></thead>
+                    <tbody>
+                        <tr><td>LINE広告：kintone切替後の自動入稿</td><td>43案件・グロス1,760,000円を受付。入稿の対象の案件は、自動入稿済み</td><td>入稿の予定日を待つ3件と、その後の審査・配信・レポートの進行</td></tr>
+                        <tr><td>LINE広告：クリックチャージ施策</td><td>今回の追加の報告なし</td><td>一広社との調整の結果、対象・条件・開始日</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 6 広告商品 -->
+        <section id="s6" class="section-card">
+            <div class="section-head">
+                <div class="section-bar bar-gray"></div>
+                <h2 class="section-title">6. 広告商品</h2>
+            </div>
+            <p class="section-intro"><strong style="color:#111827;">状況：今回は、広告商品についての新しい報告はなかった。</strong></p>
+            <ul class="dot-list gray-markers">
+                <li>報告書・音声データ・メモのいずれにも、広告商品の開発・販売についての新しい報告はない。</li>
+                <li>広告商品に関わる検討（他社への展開、他社広告、ビーコン、パッケージモデルなど）は、高田の継続検討事項として、第8章に載せている。<a class="jump-link" href="#s8">第8章へ</a></li>
+            </ul>
+        </section>
+
+        <!-- 7 新規案件 -->
+        <section id="s7" class="section-card">
+            <div class="section-head">
+                <div class="section-bar bar-green"></div>
+                <h2 class="section-title green">7. 新規案件</h2>
+            </div>
+            <p class="section-intro"><strong style="color:#111827;">状況：ダイナムのWi-Fiデータ取得は11月26日にテスト店でスキャンの予定。「オールスターボートレースファン投票キャンペーン」は、11月16日にキックオフを実施した。</strong></p>
+
+            <p class="sub-heading">(1) ダイナム：Wi-Fiデータの取得</p>
+            <ul class="dot-list">
+                <li>SSID情報を取得する。テスト店（相模原店）でのWi-Fiデータのスキャンによって取得する予定で、日程は11月26日。<span class="reporter-badge takada">高田 報告</span></li>
+                <li>配信に使うWi-Fiについて、店舗での検証と導入を、年内に完了させる。年末進行に伴うスケジュールの前倒しの管理とあわせて進める。<span class="src-voice">（音声データより）</span></li>
+            </ul>
+            <div class="box-red">
+                <p class="box-label">要確認：音声データの表記</p>
+                <p style="margin:0; color:#374151;">音声データは、「配信Wi-Fi（ダイナモ）」と記録している。報告書の「ダイナム」と同じものとして、ダイナムの項目に載せている。</p>
+            </div>
+
+            <p class="sub-heading">(2) 補助金サービス：吉田氏へのコンタクト <span class="reporter-badge takada">高田 報告</span></p>
+            <ul class="dot-list">
+                <li>吉田氏へコンタクトする（補助金のサポートへの協力）。</li>
+            </ul>
+            <p class="note">この項目は、高田の報告書では、CODATI関連の「12月フォローアップ（年内アクション）」の③として記載されている。内容が新規の事業に関わるため、本章に載せている。</p>
+
+            <p class="sub-heading">(3) オールスターボートレースファン投票キャンペーン <span class="reporter-badge takada">高田 報告</span></p>
+            <ul class="dot-list">
+                <li>11月16日（月）14:00から、第一回のキックオフ（関係者ミーティング）を、BoatRace振興会本部（六本木）で実施した。</li>
+                <li>出席者：ANera埼玉（紙本社長）／JLC（2名）／振興会本部（2名）／施工者（ボートレース福岡3名、ボートレース大村1名）。</li>
+                <li>投票期間：2026年1月22日〜2月21日。</li>
+                <li>広告の配信期間：1月中旬〜2月21日（期間は要確認）。</li>
+                <li>当社は、広告の配信のみを受託する（商流は要確認）。金額は400万円（税別）。</li>
+            </ul>
+            <div class="diagram-wrap">
+                <p class="diagram-title">キャンペーンの期間（高田の報告書の記載）</p>
+                <div class="tl">
+                    <div class="tl-item red"><div class="tl-date">11月16日（月）</div><div class="tl-text">第一回のキックオフ（BoatRace振興会本部・六本木）</div></div>
+                    <div class="tl-item gray"><div class="tl-date">1月中旬</div><div class="tl-text">広告の配信期間の開始（期間は要確認）</div></div>
+                    <div class="tl-item gray"><div class="tl-date">1月22日</div><div class="tl-text">投票期間の開始</div></div>
+                    <div class="tl-item gray"><div class="tl-date">2月21日</div><div class="tl-text">投票期間・広告の配信期間の終了</div></div>
+                </div>
+            </div>
+            <div class="box-red">
+                <p class="box-label">要確認：期間の記録の違い</p>
+                <ul class="dot-list" style="margin-bottom:0;">
+                    <li>高田の報告書は、投票期間を「2026年1月22日〜2月21日」と記載している。</li>
+                    <li>音声データは、ボーネルンドの項目で、配信の期間を「1月20日頃から約1ヶ月間」と記録している（第3章）。</li>
+                    <li>11月10日の議事録の記録は、「2027年1月23日〜2月20日」だった。</li>
+                    <li>年・日付が資料ごとに異なり、確定できない。報告書の配信期間にも「期間要確認」とある。それぞれの記載のまま載せている。</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 8 来季戦略・全体総括 -->
+        <section id="s8" class="section-card">
+            <div class="section-head">
+                <div class="section-bar bar-green"></div>
+                <h2 class="section-title green">8. 来季戦略・全体総括</h2>
+            </div>
+            <p class="section-intro"><strong style="color:#111827;">状況：会社は急速な拡大・成長のゾーンに入っているとの認識が示された。LINE広告の売上向上の戦略と、配信戦略の整理は、12月1日までに方向性をまとめる。</strong></p>
+
+            <p class="sub-heading">(1) 全体の所感 <span class="reporter-badge nigo">新後 報告</span></p>
+            <ul class="dot-list">
+                <li>Mooovi：本番構成での通し・負荷試験、実LINEでの通し操作、段階負荷テストと監視機能の実装を完了し、本番実装の段階へ進んだ。戸田・尼崎への見積は、メールで送信済み。上村氏へのリザエン休止予定の連絡と、解約期限・更新条件の確認も完了した。</li>
+                <li>LINE広告：kintoneで43案件・グロス1,760,000円を受け付け、入稿の対象の案件は自動入稿済み。自動入稿の予定日を待つ3件とキャンセル1件を含む、案件の状況を整理した。平和島の配信は、初動のクリック効率が良好。</li>
+                <li>ボーネルンド：12月1日からのスマレジ売上連携の検証と、12月11日のリリースに向けて進行中。弊社負担186,300円を、1月のオールスターファン投票サイト広告の配分調整で回収する案を提示した。利益額の明細と合計に差があるため、計算の根拠を確認する。</li>
+                <li>瑞鳳：入会日付きデータのAWSへの取込と、9店舗の照合は完了。CODATIの日次運用も正常で、開発者ログイン入口の修正は、GitHubのレビュー用に反映済み。MIDの打合せと、AUTOROの活用は、先方の回答待ち。</li>
+            </ul>
+
+            <p class="sub-heading">(2) 案件別のサマリー <span class="reporter-badge nigo">新後 報告</span></p>
+            <div style="overflow-x:auto;">
+                <table class="data-table">
+                    <thead><tr><th>案件</th><th>今回の報告</th><th>次の対応</th></tr></thead>
+                    <tbody>
+                        <tr><td>MID</td><td>打合せを打診済み、先方回答待ち</td><td>日程と、運用上の確認事項を整理</td></tr>
+                        <tr><td>Mooovi</td><td>通し・負荷試験と監視機能の実装を完了。本番実装の段階。戸田・尼崎の見積を送信、リザエン休止予定の連絡・条件の確認済み</td><td>本番実装・施設切替の予定、NTAGの数量の回答と、見積への返答を確認</td></tr>
+                        <tr><td>ボーネルンド</td><td>スマレジ連携の検証・リリースの準備。186,300円の回収案を提示。カレンダー関連の見積は、追加の確認中</td><td>12月1日の検証開始の準備、翌週に受領予定のベンダー見積、回収額の計算の確認</td></tr>
+                        <tr><td>LINE広告</td><td>43案件・グロス1,760,000円を受付。入稿の対象は自動入稿済み</td><td>予定日待ちの3件の実行、審査・配信・レポートの進行の確認</td></tr>
+                        <tr><td>瑞鳳</td><td>9店舗36,153件の入会日を、原本・AWSのデータベースで全件一致を確認</td><td>CODATI側の利用・表示、原本の差分4件の理由の確認</td></tr>
+                        <tr><td>その他</td><td>CODATIの日次運用は正常。営業案を整理。開発者ログインの修正を、レビュー用に反映。AUTOROの活用は連絡済み</td><td>レビューと反映の判断、営業案の具体化、AUTOROの活用の回答待ち</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="sub-heading">(3) 会議の全体方針：急速な拡大・成長のゾーン <span class="src-voice">（音声データより）</span></p>
+            <ul class="dot-list">
+                <li>経営側から、「会社は急速な拡大・成長のゾーンに入っており、従来の延長線上での業務の遂行はできない」との基本認識が示された。</li>
+                <li>これに伴い、人員の配置転換、オフィスの増床・個室化、テレワークの廃止、大型アプローチの本格化など、抜本的な構造改革を進める方針が示された。具体的な内容は、第9章に載せている。<a class="jump-link" href="#s9">第9章へ</a></li>
+                <li>全メンバーに、従来の2倍〜3倍のスピードと熱量で、業務・営業に取り組むことが求められた。</li>
+                <li>会社の方向性：組織再編をしてでも、会社を大きくしていく。初期メンバーとしてのスタンスは、能動的に動いていく意識。<span class="src-voice">（メモより）</span></li>
+            </ul>
+            <div class="diagram-wrap">
+                <p class="diagram-title">会議の全体方針</p>
+                <div class="flow-row">
+                    <div class="flow-box purple"><h4>基本認識</h4><p>急速な拡大・成長のゾーン。従来の延長線上は不可</p></div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-box purple"><h4>方針</h4><p>組織再編をしてでも、会社を大きくしていく</p></div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-box purple"><h4>求める姿勢</h4><p>従来の2倍〜3倍のスピードと熱量。能動的に動く</p></div>
+                </div>
+            </div>
+
+            <p class="sub-heading">(4) 高田の継続検討事項 <span class="reporter-badge takada">高田 報告</span></p>
+            <ul class="dot-list">
+                <li><strong>①LINE広告の、今後の売上向上の戦略・戦術の策定：</strong>展開案として、他社への展開を考慮する（P-World、GMO、プロテラス　など）。商品の特性などの徹底、人材、違う商品も含めた展開、LINE広告以外、の観点がある。</li>
+                <li><strong>②Wi-Fiデータの取得から広告の配信までの道のり：</strong>年内に、利用できる状態まで作り上げる。</li>
+                <li><strong>③ダイナムのデータ提供：</strong>パチンコ店でのリアルタイムのプッシュ通知の意味。</li>
+                <li><strong>④他社広告・ビーコン・パッケージモデル・新しいモデル：</strong>ビーコンは、駅からの送客、タイムサービス、台情報。目的は、自社の配信での意味と、コストの見合い。パッケージモデルは、BW（ブログウォッチャー）のFieldsサービスの中身。</li>
+            </ul>
+
+            <p class="sub-heading">(5) 配信戦略の整理 <span class="src-voice">（音声データより）</span></p>
+            <ul class="dot-list">
+                <li>代理店経由と直販のバランス、案件の拡大に向けた構造的な戦略・体制について、1週間以内（12月1日まで）に、方向性を整理して明確にする。</li>
+                <li>年内の方針の確定に向けた土台を作る。</li>
+            </ul>
+            <div class="box-red">
+                <p class="box-label">要確認：音声データの「一さん」</p>
+                <p style="margin:0; color:#374151;">音声データは、代理店を「一さん等」と記録している。前後の記載から、一広を指す可能性があるが、資料から判断できない。音声データの記録のまま載せている。担当者は、音声データのアクションアイテムでは「担当」とのみ記載されている。</p>
+            </div>
+        </section>
+
+        <!-- 9 その他・組織・運営 -->
+        <section id="s9" class="section-card">
+            <div class="section-head">
+                <div class="section-bar bar-gray"></div>
+                <h2 class="section-title">9. その他・組織・運営</h2>
+            </div>
+
+            <p class="sub-heading">(1) 組織再編・意識改革 <span class="src-voice">（音声データより）</span></p>
+            <ul class="dot-list gray-markers">
+                <li>会社は、急成長させるゾーンに入っており、従来のやり方やマインドセットを捨てて、組織再編を含めた構造改革を進める。</li>
+                <li>全メンバーに、従来の2倍〜3倍のスピードと熱量で、業務・営業に取り組むことが求められる。</li>
+                <li>社内の調整として、人材を獲得していく（営業とシステム）。サンライズからの営業で、人を配置するという考えもある。<span class="src-voice">（メモより）</span></li>
+            </ul>
+            <div class="box-red">
+                <p class="box-label">要確認：メモの「サンライズからの営業で人を配置する」</p>
+                <p style="margin:0; color:#374151;">メモの「サンライズからの営業で人を配置するという考えもあり」は、誰が、どこへ、人を配置するのかが、メモに書かれていない。メモの原文のまま載せている。</p>
+            </div>
+
+            <p class="sub-heading">(2) 営業人員の確保と、資金調達 <span class="src-voice">（音声データより）</span></p>
+            <ul class="dot-list gray-markers">
+                <li>3月〜4月の拠点の移転に合わせて、接客・営業の適性があるスタッフを、営業の部門へ配置転換する。1階の店舗（「アンチパストエクスプレス」）の閉店に伴い、ブライダル事業などのスタッフが動く。</li>
+                <li>あわせて、新規の採用を強化し、「人を増やす」ことを大前提に、リソースを拡充する。</li>
+                <li>日本政策金融公庫などから資金を調達し、人件費と、事業の拡大の資金にあてる。</li>
+            </ul>
+            <div class="box-red">
+                <p class="box-label">要確認：音声データの店舗名</p>
+                <p style="margin:0; color:#374151;">「アンチパストエクスプレス」は、店舗名の表記が正しいか、資料から判断できない。音声データの記録のまま載せている。</p>
+            </div>
+
+            <p class="sub-heading">(3) オフィスの再編と、働き方 <span class="src-voice">（音声データより）</span></p>
+            <ul class="dot-list gray-markers">
+                <li>1月から、現在のオフィスの真ん中の部屋を、追加で契約する。担当者ごとの個室・集中できる空間を整える。</li>
+                <li>対面での意思疎通、熱量、推進力を最大にするため、テレワークを全廃し、原則として全員が出社する体制へ移行する。</li>
+            </ul>
+
+            <p class="sub-heading">(4) 新しいチャネルの開拓 <span class="src-voice">（音声データより）</span></p>
+            <ul class="dot-list gray-markers">
+                <li><strong>渋谷法人会：</strong>入会の手続きを完了した。地元の経営者のネットワークを活用し、登壇・営業の機会を得る。</li>
+                <li><strong>会員向けのプレゼン：</strong>会員企業向けの15分間のプレゼン枠を活用し、建築系などの大手企業・子会社群へアプローチを始める。</li>
+                <li><strong>日本郵政グループの関係者（桜井氏）経由の案件：</strong>病院の物品・物流の管理システムの改修などの、大型案件に関わる。信用力の向上と、本体へのアプローチへの布石とする。</li>
+            </ul>
+            <div class="box-red">
+                <p class="box-label">要確認：音声データとメモの表記の違い</p>
+                <ul class="dot-list" style="margin-bottom:0;">
+                    <li>会員向けのプレゼンについて、音声データは「サンラジパン」、メモは「サンライズジャパン案件（サンライズ向けに提案の場を設けてクライアント獲得に）」と記録している。同じものとして載せている（第10章 10-2も参照）。</li>
+                    <li>病院について、音声データは「精神病院」、メモは「東京逓信病院」と記録している。同じ案件かは、資料から判断できない。それぞれの記載のまま載せている。</li>
+                </ul>
+            </div>
+            <div class="diagram-wrap">
+                <p class="diagram-title">組織再編の4つの柱</p>
+                <div class="flow-row">
+                    <div class="flow-box gray"><h4>意識改革</h4><p>2倍〜3倍のスピードと熱量</p></div>
+                    <div class="flow-box gray"><h4>人員の再配置</h4><p>3月〜4月の拠点移転に合わせ、営業へ配置転換・新規採用</p></div>
+                    <div class="flow-box gray"><h4>働く環境の再編</h4><p>1月の増床・個室化、テレワーク全廃</p></div>
+                    <div class="flow-box gray"><h4>新規アプローチ</h4><p>渋谷法人会、会員向けプレゼン、日本郵政グループ経由</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10 CODATI -->
+        <section id="s10" class="section-card purple-card">
+            <div class="section-head">
+                <div class="section-bar bar-purple"></div>
+                <h2 class="section-title purple">10. CODATI</h2>
+            </div>
+
+            <h3 id="s10-1" class="sub-heading" style="font-size:1.05rem; color:#6d28d9; margin-top:0.4rem;">10-1 CODATI概要（AI社員）</h3>
+            <p class="note" style="margin-bottom:0.8rem;">AI社員は、CODATIの仕組みの一つ。AI社員に関する内容は、今後もこの項に集約する。音声データは、CODATIを「子たち」と記録している。CODATIとして載せている。</p>
+            <ul class="dot-list purple-markers">
+                <li>AI社員の新しい内容は、今回の資料に記載がない。</li>
+            </ul>
+
+            <p class="sub-heading">(1) 日次運用</p>
+            <ul class="dot-list purple-markers">
+                <li>11月24日10時20分の確認で、取込・集計・同期・照合は正常。<span class="reporter-badge nigo">新後 報告</span></li>
+            </ul>
+
+            <p class="sub-heading">(2) 開発者ログイン入口の修正：レビュー用に反映済み</p>
+            <ul class="dot-list purple-markers">
+                <li>清からの修正案への対応を完了し、GitHubへ、レビュー用として反映済み。</li>
+                <li>通常のログイン画面から、開発者用の入口を削除した。</li>
+                <li>通常・開発者のどちらも、Preview環境で、実際のメールでのログインに成功した。</li>
+                <li>担当者AからBへの切替時に、ヘッダーと売上が一致することを確認した。</li>
+                <li>アカウント枠を消費しないことを含む、ローカルテスト27件と、lint・ビルドに合格した。</li>
+                <li>レビュー用の反映と、Preview環境での検証までの結果として記録している。本番への反映の状況は、別に確認する。</li>
+            </ul>
+            <div class="box-red">
+                <p class="box-label">要確認：音声データの表記</p>
+                <p style="margin:0; color:#374151;">音声データは、この項目を「管理者ログイン入口の修正」と記録している。報告書は「開発者ログイン入口」。報告書の表記に合わせて載せている。</p>
+            </div>
+
+            <p class="sub-heading">(3) 競合地図 <span class="reporter-badge nigo">新後 報告</span></p>
+            <ul class="dot-list purple-markers">
+                <li>全競合を表示しながら、縮尺に応じて、見やすさを調整する方向で、飯海氏とのすり合わせを続ける。</li>
+            </ul>
+
+            <p class="sub-heading">(4) 営業戦略</p>
+            <ul class="dot-list purple-markers">
+                <li>広告・LP（ランディングページ）・計測は、自社で担当する。紹介の獲得、問い合わせへの対応、デモ、提案、追客・成約までは、外部への委託を検討する。業界特化・紹介・共同販売などの案を整理した。<span class="reporter-badge nigo">新後 報告</span></li>
+                <li>整理した資料は、Googleスライドで共有されている（https://docs.google.com/presentation/d/1iBK4SwIJFudFWUOefB7Eq7Bre3r87xrVq1eRWCSFnSg/edit?usp=sharing）。リンク先の内容は、確認していない。<span class="reporter-badge nigo">新後 報告</span></li>
+                <li>メモの記載：「スモールスタートから拡大していく」「メール営業と代行会社」「求人から」「営業代行」。<span class="src-voice">（メモより）</span></li>
+            </ul>
+
+            <p class="sub-heading">(5) 営業戦略の提案内容と、見直しの方向 <span class="src-voice">（音声データより）</span></p>
+            <ul class="dot-list purple-markers">
+                <li><strong>提案の内容（スモールスタートで検証する案）：</strong>AIを活用して、企業の情報や問い合わせフォームなどを収集する。求人情報（管理者クラスの募集や、案件の増加で人員を欲している企業）を軸に、アプローチのリストを作り、1,000社へ一斉にメールを配信し、ABテストを行う。</li>
+                <li><strong>目標の指標：</strong>1,000社に配信 → 返信20社 → 商談の設定15社 → 成約5社（5／1,000）を、ひとつの目標値とする。</li>
+                <li><strong>パートナーの開拓：</strong>顧客の候補の企業だけでなく、Web制作会社・コンサルティング会社などの提携先の開拓も、並行して進める。</li>
+                <li><strong>拡大の段階（8〜12週間後）：</strong>検証の結果をもとに、業界別のLP制作、Web広告、営業代行サービス（決済者への直接の紹介サービスなどを含む）の、本格的な稼働へ移る。</li>
+            </ul>
+            <div class="diagram-wrap">
+                <p class="diagram-title">提案された目標値（スモールスタートで検証する案）</p>
+                <div class="flow-row">
+                    <div class="flow-box purple"><h4>配信</h4><p>1,000社</p></div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-box purple"><h4>返信</h4><p>20社</p></div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-box purple"><h4>商談の設定</h4><p>15社</p></div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-box purple"><h4>成約</h4><p>5社（5／1,000）</p></div>
+                </div>
+            </div>
+            <ul class="dot-list purple-markers">
+                <li>経営側から、提案の全般を見直すよう、次の4点が示された。</li>
+                <li><strong>①スピード感：</strong>8〜12週間（約3か月）をかけて慎重に検証する進め方では、年明けからの本格的な展開のスピードに間に合わず、競合に市場を取られるリスクが高い。石橋を叩くスモールスタートではなく、一気に仕掛けるべき。</li>
+                <li><strong>②担当者自身の仮説：</strong>AIや機械的な配信のプロセスに頼るのではなく、「どの業界の、どのようなオピニオンリーダーに、この製品が刺さるか」という、担当者自身の強い仮説と熱量で、ターゲットを絞り込む。</li>
+                <li><strong>③元の指示：</strong>経営側が元々出していた指示は、「自社のリスクを抑えて動ける営業代行会社（成約報酬型など）を調査し、具体的な候補・条件・価格帯を示すこと」。メールを収集して配信するプログラムを自前で作る、前の段階に戻る必要はない。</li>
+                <li><strong>④提案資料の切り口：</strong>提出された資料は、受託の分析資料にとどまり、意思決定ができる営業の提案資料になっていない。経営側が、予算とスケジュールに応じてすぐに決められるよう、調査した営業代行会社の数社、価格帯、アプローチの手法、具体的な選択肢（プランA／B／C）をまとめた提案書を、1週間以内（12月1日まで）に、再作成して提出する。</li>
+            </ul>
+            <div class="box-red">
+                <p class="box-label">要確認：メモと音声データの方針の違い</p>
+                <p style="margin:0; color:#374151;">メモは「スモールスタートから拡大していく」と記載している。音声データは、スモールスタートの案に対して、経営側が「一気に仕掛けるべき」と示している。メモの記載が、提案の内容を書いたものか、会議での方針を書いたものかは、資料から判断できない。それぞれの記載のまま載せている。</p>
+            </div>
+
+            <p class="sub-heading">(6) 契約の考え方 <span class="src-voice">（メモより）</span></p>
+            <ul class="dot-list purple-markers">
+                <li>「CODATIは　NDAではなく、CODATI宣誓書のようなものを理解してもらって結ぶ」</li>
+            </ul>
+
+            <h3 id="s10-2" class="sub-heading" style="font-size:1.05rem; color:#6d28d9; margin-top:1.8rem;">10-2 クライアント別の進捗</h3>
+            <p class="note" style="margin-bottom:0.8rem;">クライアントごとに、今回の資料にある内容を載せている。今回の資料に記載がない項目は、載せていない。</p>
+
+            <div class="client-block">
+                <p class="sub-heading">永井デザイン</p>
+                <p class="step-label">今回の進捗</p>
+                <ul class="dot-list">
+                    <li>補助金と申請の業務で、打合せをしていく。東京都の「DX導入支援補助金」を推奨する。活用するかどうかは要確認（締切は1月29日）。<span class="reporter-badge takada">高田 報告</span></li>
+                    <li>現行の見積の作成のフローについて、説明を受けて理解した。見積の作成のときに、別にExcelのシートがあり、条件を入力すると見積が自動で生成される仕様であることが分かった。<span class="src-voice">（音声データより）</span></li>
+                    <li>システムの仕様を変更する。メールを受信したあと、必要な情報を拾い出してExcelに引き渡し、Excel側で見積を作成・受領する仕様にする。年明けのリリースに向けて、伴走して支援する。<span class="src-voice">（音声データより）</span></li>
+                    <li>運用の定着に向けて、GPT Botの連携の作業などを支援する予定。2か月の無料枠を活用する。<span class="src-voice">（音声データより）</span></li>
+                    <li>メモの記載：「永井の見積もりについて　エクセルに記載してもらう　受注をもらってから　GPTボッツ二週間無料」。<span class="src-voice">（メモより）</span></li>
+                </ul>
+                <div class="box-red">
+                    <p class="box-label">要確認：GPT Botの無料期間と、メモの文脈</p>
+                    <ul class="dot-list" style="margin-bottom:0;">
+                        <li>GPT Botの無料期間が、音声データは「2か月の無料枠」、メモは「二週間無料」と、異なる。それぞれの記載のまま載せている。</li>
+                        <li>音声データは、この案件を「長い氏案件」と記録している。報告書とメモの「永井」と同じ案件として、永井デザインの項目に載せている。</li>
+                        <li>メモの「エクセルに記載してもらう　受注をもらってから」は、記載の主体と、「受注をもらってから」が何の時点かが、メモに書かれていない。</li>
+                        <li>報告書の「締切1月29日」は、年の記載がない。報告書の記載のまま載せている。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="client-block">
+                <p class="sub-heading">FISH&amp;CO</p>
+                <p class="step-label">今回の進捗</p>
+                <ul class="dot-list">
+                    <li>飯田氏の案件。本番用のCSV取り込みシステムを、すべて構築し終えた。デモ環境での動作確認を、先に進めている。<span class="src-voice">（音声データより）</span></li>
+                </ul>
+            </div>
+
+            <div class="client-block">
+                <p class="sub-heading">瑞鳳</p>
+                <p class="step-label">今回の進捗</p>
+                <ul class="dot-list">
+                    <li>「研修システムと」<span class="src-voice">（メモより）</span></li>
+                    <li>入会日付きの会員データの取込・照合、補助金の申請、従業員名簿の作成と研修の受入は、第4章に載せている。<a class="jump-link" href="#s4">第4章へ</a></li>
+                </ul>
+            </div>
+
+            <div class="client-block">
+                <p class="sub-heading">サンライズジャパン <span class="src-voice">（メモより）</span></p>
+                <p class="step-label">今回の進捗</p>
+                <ul class="dot-list">
+                    <li>サンライズ向けに、提案の場を設けて、クライアントの獲得につなげる。</li>
+                    <li>「スポーツオブハート」「自治体向け」</li>
+                </ul>
+                <div class="box-red">
+                    <p class="box-label">要確認：メモの「スポーツオブハート」「自治体向け」</p>
+                    <p style="margin:0; color:#374151;">「スポーツオブハート」と「自治体向け」が、何を指すのか、メモに書かれていない。メモの原文のまま載せている。</p>
+                </div>
+            </div>
+
+            <div class="client-block">
+                <p class="sub-heading">東京逓信病院 <span class="src-voice">（メモより）</span></p>
+                <p class="step-label">今回の進捗</p>
+                <ul class="dot-list">
+                    <li>桜井さん。政策信用公庫。郵政の紹介。何かしらの依頼があり。</li>
+                    <li>日本郵政グループの関係者（桜井氏）経由の案件は、第9章（新しいチャネルの開拓）にも載せている。<a class="jump-link" href="#s9">第9章へ</a></li>
+                </ul>
+                <div class="box-red">
+                    <p class="box-label">要確認：メモの記載</p>
+                    <p style="margin:0; color:#374151;">「政策信用公庫」は、日本政策金融公庫を指すのか、資料から判断できない。「何かしらの依頼があり」は、依頼の内容と相手が、メモに書かれていない。メモの原文のまま載せている。</p>
+                </div>
+            </div>
+
+            <div class="client-block">
+                <p class="sub-heading">蓄電池（テックコネクト） <span class="src-voice">（メモより）</span></p>
+                <p class="step-label">今回の進捗</p>
+                <ul class="dot-list">
+                    <li>「コダチを使っての実証サービス」</li>
+                </ul>
+                <div class="box-red">
+                    <p class="box-label">要確認：メモの表記</p>
+                    <p style="margin:0; color:#374151;">「コダチ」は、CODATIを指すと思われる。メモの原文のまま載せている。</p>
+                </div>
+            </div>
+
+            <div class="client-block">
+                <p class="sub-heading">池田紙工 <span class="reporter-badge takada">高田 報告</span></p>
+                <p class="step-label">次の一手</p>
+                <ul class="dot-list">
+                    <li>12月のフォローアップ（年内のアクション）として、1月の着手へ進める。</li>
+                </ul>
+            </div>
+
+            <div class="client-block">
+                <p class="sub-heading">川島氏 <span class="reporter-badge takada">高田 報告</span></p>
+                <p class="step-label">次の一手</p>
+                <ul class="dot-list">
+                    <li>12月のフォローアップ（年内のアクション）として、1月の具体的な進行（提案）へ進める。</li>
+                </ul>
+            </div>
+
+            <div class="client-block">
+                <p class="sub-heading">コムウェル <span class="reporter-badge takada">高田 報告</span></p>
+                <p class="step-label">次の一手</p>
+                <ul class="dot-list">
+                    <li>12月のフォローアップ（年内のアクション）として、葬儀業界へCODATIを紹介する。</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 11 アクションアイテム -->
+        <section id="s11" class="section-card">
+            <div class="section-head">
+                <div class="section-bar bar-green"></div>
+                <h2 class="section-title">11. アクションアイテム（TODO）</h2>
+            </div>
+            <p class="note" style="margin-bottom:0.8rem;">音声データのアクションアイテムの表と、新後の報告書の「今週の重点」を、案件別に並べている。担当・期限が資料に記載されていない項目は、「要確認」としている。「今週」「来週」などの表現は、会議の日（11月24日）を基準にした日付に直している。</p>
+
+            <div class="diagram-wrap">
+                <p class="diagram-title">今後の日程（資料にある範囲）</p>
+                <div class="tl">
+                    <div class="tl-item red"><div class="tl-date">11月26日</div><div class="tl-text">平和島の中間報告／ダイナム：相模原店でWi-Fiデータのスキャン</div></div>
+                    <div class="tl-item red"><div class="tl-date">11月27日まで（会議週内）</div><div class="tl-text">発注システムの課題の確認と改善／10月分の配信原価の調査／タグの必要枚数の状況確認／瑞鳳の補助金申請の結論（見込み）</div></div>
+                    <div class="tl-item red"><div class="tl-date">11月30日</div><div class="tl-text">NTAG数量の第一次回答期限（タグの必要枚数の一次回答）</div></div>
+                    <div class="tl-item red"><div class="tl-date">11月30日〜12月4日（翌週中）</div><div class="tl-text">ボーネルンド：カレンダー改修・割引機能のベンダー見積を受領</div></div>
+                    <div class="tl-item red"><div class="tl-date">12月1日</div><div class="tl-text">スマレジ連携の検証を開始／CODATIの営業提案書の再提出／LINE広告の配信戦略の整理</div></div>
+                    <div class="tl-item gray"><div class="tl-date">12月8日〜10日</div><div class="tl-text">スマレジ連携：予備修正・最終確認</div></div>
+                    <div class="tl-item gray"><div class="tl-date">12月11日</div><div class="tl-text">スマレジ連携：本番リリース</div></div>
+                    <div class="tl-item gray"><div class="tl-date">12月15日</div><div class="tl-text">Mooovi：デモの提供期限</div></div>
+                    <div class="tl-item gray"><div class="tl-date">12月18日</div><div class="tl-text">LINE広告：年末年始の配信を含む入稿の締切</div></div>
+                    <div class="tl-item gray"><div class="tl-date">12月29日〜1月4日</div><div class="tl-text">LINE／Yahoo!の年末年始休暇</div></div>
+                    <div class="tl-item gray"><div class="tl-date">1月</div><div class="tl-text">オフィスの増床・個室化、原則出社体制へ移行／オールスターファン投票サイト広告の配信（1月中旬〜）／池田紙工・川島氏の着手</div></div>
+                    <div class="tl-item gray"><div class="tl-date">1月29日</div><div class="tl-text">東京都のDX導入支援補助金の締切（永井デザイン）</div></div>
+                    <div class="tl-item gray"><div class="tl-date">3月〜4月</div><div class="tl-text">拠点の移転、営業部門への配置転換</div></div>
+                </div>
+            </div>
+
+            <p class="sub-heading">今週の重点 <span class="reporter-badge nigo">新後 報告</span></p>
+            <div style="overflow-x:auto;">
+                <table class="data-table">
+                    <thead><tr><th>重点</th><th>次の対応・完了条件</th><th>期限・目安</th></tr></thead>
+                    <tbody>
+                        <tr><td>Moooviの本番実装・施設切替</td><td>完了した試験を踏まえ、本番実装と、施設ごとの切替日・受入を整理</td><td>具体的な日程は要確認</td></tr>
+                        <tr><td>Moooviの施設回答</td><td>NTAGの数量、案内の受領・返答、戸田・尼崎の見積への回答を集約</td><td>数量の回答期限 2026年11月30日、デモの期限 2026年12月15日</td></tr>
+                        <tr><td>ボーネルンドの検証準備</td><td>検証環境・対象・担当、修正と切替の進め方を準備</td><td>2026年12月1日に検証開始の予定</td></tr>
+                        <tr><td>ボーネルンドの見積・費用回収案</td><td>ベンダー見積を受領。186,300円の回収案の、利益の明細・合計・根拠を確認</td><td>見積は翌週中（11月30日〜12月4日）、回収案は確認待ち</td></tr>
+                        <tr><td>LINE広告の進行管理</td><td>入稿予定日待ち3件、審査・配信・レポートの進捗を確認。平和島の配信結果を評価</td><td>中間報告 2026年11月26日</td></tr>
+                        <tr><td>MID・AUTOROの回答待ち</td><td>MIDの打合せ日程、AUTOROの社内検討の結果を確認</td><td>回答待ち</td></tr>
+                        <tr><td>CODATIのレビュー・継続課題</td><td>ログイン修正のレビューと反映の判断、営業案・競合地図のすり合わせ、入会日の表示を確認</td><td>担当・期限は要確認</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="note"><span class="reporter-badge nigo">新後 報告</span> 上の表は新後の報告書の内容。新後の報告書の補足メモ：費用回収案の捻出利益は、明細の合計35万円と、記載の合計30万円の差を確認中。先々週の追加課題のうち、今回の更新がない事項（クリックチャージ施策、川島氏のフォロー・補助金、DB監視案、ボーネルンドの売上の確認、ダイナムのWi-Fi企画）は、前回の確認事項に残している。</p>
+
+            <p class="sub-heading">TODO一覧</p>
+            <div style="overflow-x:auto;">
+                <table class="data-table">
+                    <thead><tr><th>案件</th><th>タスク内容</th><th>担当</th><th>期限</th></tr></thead>
+                    <tbody>
+                        <tr><td>MID</td><td>運用フォローの打合せの日程と、追加支援の要否を整理する</td><td>要確認</td><td>先方の回答待ち</td></tr>
+                        <tr><td>Mooovi</td><td>本番実装・施設ごとの切替の日程と、受入を整理する</td><td>要確認</td><td>要確認</td></tr>
+                        <tr><td>Mooovi</td><td>施設からの案内の受領・返答を確認する（下関の送信状況を含む）</td><td>要確認</td><td>要確認</td></tr>
+                        <tr><td>Mooovi</td><td>タグの必要枚数を回収し、残る対象企業へ状況を確認する</td><td>高田・担当</td><td>状況確認：11月27日まで／一次回答：11月30日</td></tr>
+                        <tr><td>Mooovi</td><td>浜名湖・芦屋の、年明けの実装のスケジュールを調整する</td><td>高田・担当</td><td>要確認</td></tr>
+                        <tr><td>Mooovi</td><td>NTAGの施設別の数量を集約し、価格の確定状況を確認する</td><td>要確認</td><td>2026年11月30日（第一次回答）</td></tr>
+                        <tr><td>Mooovi</td><td>デモの利用・打合せの状況と、採用の判断を確認する</td><td>要確認</td><td>2026年12月15日（提供期限）</td></tr>
+                        <tr><td>Mooovi</td><td>戸田・尼崎の見積（Q-0000000115／Q-0000000114）への、先方の回答・受注の状況を確認する</td><td>要確認</td><td>要確認</td></tr>
+                        <tr><td>Mooovi</td><td>戸田の実際の移行日・受入と、過去の請求の調整を含む入金の状況を確認する</td><td>要確認</td><td>要確認</td></tr>
+                        <tr><td>Mooovi</td><td>リザエンの実際の休止・解約日と、移行時期にあわせた手続きを整理する。意思確認を順次行い、全体へ共有する</td><td>要確認</td><td>要確認</td></tr>
+                        <tr><td>ボーネルンド</td><td>スマレジ連携の自社検証を行い、店舗へ営業終了後のテストを依頼する（検証12月1日〜7日、予備修正12月8日〜10日）</td><td>新後</td><td>12月1日に検証開始／12月11日にリリース</td></tr>
+                        <tr><td>ボーネルンド</td><td>検証環境・対象・担当・切替の手順を準備する</td><td>要確認</td><td>12月1日まで</td></tr>
+                        <tr><td>ボーネルンド</td><td>カレンダー改修・割引機能のベンダー見積を受領する</td><td>要確認</td><td>11月30日〜12月4日</td></tr>
+                        <tr><td>ボーネルンド</td><td>安満遺跡公園店の店頭購入パスについて、売上の二重計上を避ける手順などの回答を確認する</td><td>要確認</td><td>要確認</td></tr>
+                        <tr><td>ボーネルンド</td><td>弊社負担186,300円の回収案を、顧客と会社の双方にプラスとなる追加提案・売上の案に再構築し、2つ以上の選択肢をつけて出し直す</td><td>新後</td><td>急ぎ</td></tr>
+                        <tr><td>ボーネルンド</td><td>回収案の利益の明細・合計（35万円と30万円の差）の、計算の根拠を確認する</td><td>要確認</td><td>要確認</td></tr>
+                        <tr><td>LINE広告</td><td>10月の売上に伴う、配信原価を調査する</td><td>高田</td><td>11月27日まで</td></tr>
+                        <tr><td>LINE広告</td><td>発注システムの課題①〜④を確認し、改善する</td><td>高田</td><td>11月27日まで</td></tr>
+                        <tr><td>LINE広告</td><td>入稿予定日待ち3件の実行と、審査・配信・レポートの進行を確認する</td><td>要確認</td><td>要確認</td></tr>
+                        <tr><td>LINE広告</td><td>平和島の中間報告を行い、好調の要因の分析と再現性の確保を進める</td><td>要確認</td><td>11月26日（中間報告）</td></tr>
+                        <tr><td>LINE広告</td><td>クリックチャージ施策について、一広社との調整の結果（対象・条件・開始日）を確認する</td><td>要確認</td><td>要確認</td></tr>
+                        <tr><td>LINE広告</td><td>オータグループへの、ビーコンの設置と全店舗への発注営業。12月の配信の受注に向けた最終調整</td><td>高田</td><td>要確認</td></tr>
+                        <tr><td>LINE広告</td><td>年末進行：年末年始の配信を含む入稿の締切に向けて、スケジュールの前倒しを管理する</td><td>要確認</td><td>12月18日（入稿の締切）</td></tr>
+                        <tr><td>LINE広告</td><td>配信戦略・構造の整理（直販と代理店のバランス）。年内の方針の確定に向けた土台を作る</td><td>担当</td><td>12月1日まで</td></tr>
+                        <tr><td>LINE広告</td><td>今後の売上向上の戦略・戦術を策定する（他社への展開を含む）</td><td>高田</td><td>要確認</td></tr>
+                        <tr><td>新規案件</td><td>ダイナム：相模原店でWi-Fiデータをスキャンし、SSID情報を取得する</td><td>高田</td><td>11月26日</td></tr>
+                        <tr><td>新規案件</td><td>配信Wi-Fiの店舗テストと、年内の配信への対応を完了する</td><td>担当</td><td>年内</td></tr>
+                        <tr><td>新規案件</td><td>補助金サービス：吉田氏へコンタクトする</td><td>高田</td><td>12月（年内のアクション）</td></tr>
+                        <tr><td>新規案件</td><td>オールスターボートレースファン投票キャンペーン：広告の配信期間・商流を確認する</td><td>要確認</td><td>要確認</td></tr>
+                        <tr><td>瑞鳳</td><td>原本の差分4会員の理由を確認する。CODATI側の入会日の読取・同期・表示を確認する</td><td>要確認（CODATI側は清の担当）</td><td>要確認</td></tr>
+                        <tr><td>瑞鳳</td><td>さいたまDX導入支援補助金の結果を確認する。補助金の申請の結論を確認する</td><td>要確認</td><td>11月中／11月27日まで（結論の見込み）</td></tr>
+                        <tr><td>AUTORO</td><td>広告入稿用のURL発行の自動化について、飯海氏へリマインドの連絡をする</td><td>新後</td><td>即時</td></tr>
+                        <tr><td>CODATI</td><td>開発者ログイン入口の修正のレビューと、反映の判断をする（本番への反映の状況を確認する）</td><td>要確認</td><td>要確認</td></tr>
+                        <tr><td>CODATI</td><td>営業代行会社を調査し、提案資料（プランA／B／C）を作り直して再提出する</td><td>新後</td><td>12月1日まで</td></tr>
+                        <tr><td>CODATI</td><td>競合地図について、飯海氏とすり合わせる</td><td>要確認</td><td>要確認</td></tr>
+                        <tr><td>CODATI</td><td>永井デザイン：東京都のDX導入支援補助金を活用するか確認する。補助金と申請の業務の打合せ</td><td>要確認</td><td>1月29日（補助金の締切）</td></tr>
+                        <tr><td>CODATI</td><td>池田紙工（1月着手）、川島氏（1月に具体的な進行・提案）、コムウェル（葬儀業界へCODATIを紹介）へフォローアップする</td><td>高田</td><td>12月（年内のアクション）</td></tr>
+                        <tr><td>全社</td><td>1月の増床・個室化の準備と、原則出社体制（テレワーク廃止）への移行の準備</td><td>経営側・全員</td><td>1月に移行</td></tr>
+                        <tr><td>全社</td><td>渋谷法人会・会員向けの15分のプレゼン・日本郵政グループ経由の案件などの営業アプローチを進める</td><td>経営側</td><td>随時</td></tr>
+                        <tr><td>全社</td><td>営業人員の配置転換・新規採用・資金調達を進める</td><td>経営側</td><td>3月〜4月の拠点移転に合わせる</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 12 参考情報 -->
+        <section id="s12" class="section-card">
+            <div class="section-head">
+                <div class="section-bar bar-gray"></div>
+                <h2 class="section-title">12. 参考情報</h2>
+            </div>
+            <ul class="dot-list gray-markers">
+                <li>新後の報告書：「2026/11/24　社内定例MTG」（対象期間は、先々週の定例以降から2026年11月24日まで）。</li>
+                <li>高田の報告書：「週間報告（11月18日〜11月23日）」。</li>
+                <li>音声データ：「TKW会議：11月24日」（AI要約）。</li>
+                <li>メモ：11月24日分のテキストのメモ（iPadから送信）。</li>
+                <li>報告書にあるリンク（Googleスライド、Googleスプレッドシート、Notion）の内容は、確認していない。</li>
+            </ul>
+        </section>
+
+        <footer class="page-footer">
+            <p>&copy; 2026 TKW Project Team. All Rights Reserved.</p>
+        </footer>
+    </div>
+</div>
+<script>
+    const links = document.querySelectorAll('.sidebar-link');
+    const sections = document.querySelectorAll('section[id]');
+    const purpleSections = ['s10'];
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const id = entry.target.getAttribute('id');
+                links.forEach(link => {
+                    link.classList.remove('active', 'active-purple');
+                    if (link.getAttribute('href') === '#' + id) {
+                        if (purpleSections.includes(id)) link.classList.add('active-purple');
+                        else link.classList.add('active');
+                    }
+                });
+            }
+        });
+    }, { threshold: 0.2 });
+    sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
