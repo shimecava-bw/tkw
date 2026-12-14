@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>CODATI会議：永井デザイン（2026年12月9日）</title>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic', 'Meiryo', sans-serif; background-color: #ffffff; color: #1f2937; line-height: 1.8; font-size: 16.5px; }
+        .layout { display: flex; min-height: 100vh; }
+        .sidebar { width: 280px; flex-shrink: 0; position: sticky; top: 0; height: 100vh; overflow-y: auto; background-color: #f9fafb; border-right: 1px solid #e5e7eb; display: flex; flex-direction: column; padding: 2rem 0 3rem 0; }
+        .back-btn { display: inline-block; padding: 0.2rem 0.75rem; border: 1.5px solid #7c3aed; border-radius: 9999px; background: #f5f3ff; color: #6d28d9; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; text-decoration: none; }
+        .back-btn:hover { background: #7c3aed; color: #ffffff; }
+        .sidebar-label { font-size: 0.7rem; font-weight: 700; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.08em; padding: 0 1.5rem; margin-bottom: 1rem; }
+        .sidebar-links { display: flex; flex-direction: column; }
+        .sidebar-link { display: block; padding: 0.42rem 1.5rem; font-size: 0.78rem; color: #6b7280; text-decoration: none; border-radius: 0.5rem; margin: 0.1rem 0.5rem; transition: background 0.18s, color 0.18s; }
+        .sidebar-link:hover { background-color: #e5e7eb; color: #111827; }
+        .sidebar-link.active { background-color: #f5f3ff; color: #6d28d9; font-weight: 700; }
+        .sidebar-sublink { display: block; padding: 0.3rem 1.5rem 0.3rem 2.6rem; font-size: 0.72rem; color: #6b7280; text-decoration: none; border-radius: 0.5rem; margin: 0.05rem 0.5rem; transition: background 0.18s, color 0.18s; }
+        .sidebar-sublink:hover { background-color: #f5f3ff; color: #6d28d9; }
+        .sidebar-card { margin: 1.5rem 1rem 0 1rem; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 1.25rem; font-size: 0.75rem; color: #6b7280; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+        .sidebar-card-title { font-weight: 700; color: #1f2937; font-size: 0.85rem; margin-bottom: 0.6rem; }
+        .sidebar-card-row { display: flex; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.35rem; }
+        .sidebar-card-row span:first-child { flex-shrink: 0; }
+        .sidebar-card-row span:last-child { font-weight: 700; color: #1f2937; text-align: right; }
+        .sidebar-card-stack { margin-bottom: 0.35rem; }
+        .sidebar-card-stack .v { display: block; font-weight: 700; color: #1f2937; line-height: 1.6; margin-top: 0.15rem; }
+        .main { flex: 1; padding: 0 4rem 4rem 4rem; background: #ffffff; min-width: 0; }
+        .page-header { padding: 3.5rem 0 2.5rem 0; margin-bottom: 2.5rem; border-bottom: 1px solid #e5e7eb; }
+        .badge { display: inline-block; padding: 0.2rem 0.75rem; border-radius: 9999px; font-size: 0.78rem; font-weight: 600; background: #f5f3ff; color: #6d28d9; margin-bottom: 1rem; letter-spacing: 0.04em; }
+        .page-title { font-size: 2.2rem; font-weight: 800; color: #111827; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 0.75rem; }
+        .page-subtitle { color: #6b7280; font-size: 1rem; font-weight: 500; }
+        .legend { font-size: 0.78rem; color: #6b7280; margin-bottom: 2rem; line-height: 1.8; }
+        .section-card { background: #ffffff; border-radius: 1rem; border: 1px solid #e5e7eb; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); margin-bottom: 2rem; padding: 2.5rem; scroll-margin-top: 1rem; }
+        .section-head { display: flex; align-items: center; margin-bottom: 1.75rem; }
+        .section-bar { width: 6px; height: 2rem; border-radius: 9999px; margin-right: 1rem; flex-shrink: 0; }
+        .bar-blue { background: #2563eb; }
+        .bar-gray { background: #6b7280; }
+        .bar-purple { background: #7c3aed; }
+        .section-title { font-size: 1.35rem; font-weight: 700; color: #111827; }
+        .section-title.blue { color: #1d4ed8; }
+        .section-title.purple { color: #6d28d9; }
+        .section-intro { color: #6b7280; margin-bottom: 1.5rem; line-height: 1.8; }
+        .sub-heading { font-size: 1rem; font-weight: 700; color: #1f2937; margin: 1.75rem 0 0.75rem 0; scroll-margin-top: 1rem; }
+        ul.dot-list { list-style: disc; padding-left: 1.5rem; color: #4b5563; }
+        ul.dot-list li { margin-bottom: 0.6rem; line-height: 1.75; }
+        ul.dot-list li::marker { color: #7c3aed; }
+        ul.dot-list.blue-markers li::marker { color: #2563eb; }
+        ul.dot-list.gray-markers li::marker { color: #6b7280; }
+        ul.dot-list li strong { color: #111827; }
+        .box-green { border-left: 4px solid #10b981; background: #f0fdf4; padding: 1rem 1.25rem; margin: 1.25rem 0; border-radius: 0 0.5rem 0.5rem 0; }
+        .box-green .box-label { font-size: 0.8rem; font-weight: 700; color: #065f46; margin-bottom: 0.5rem; }
+        .box-red { border-left: 4px solid #ef4444; background: #fef2f2; padding: 1rem 1.25rem; margin: 1.25rem 0; border-radius: 0 0.5rem 0.5rem 0; }
+        .box-red .box-label { font-size: 0.8rem; font-weight: 700; color: #991b1b; margin-bottom: 0.5rem; }
+        .box-gray { border-left: 4px solid #9ca3af; background: #f9fafb; padding: 1rem 1.25rem; margin: 1.25rem 0; border-radius: 0 0.5rem 0.5rem 0; }
+        .box-gray .box-label { font-size: 0.8rem; font-weight: 700; color: #374151; margin-bottom: 0.5rem; }
+        .box-red ul.dot-list li::marker { color: #ef4444; }
+        .box-gray ul.dot-list li::marker { color: #6b7280; }
+        .diff-card { border: 1.5px solid #ef4444; background: #ffffff; border-radius: 0.75rem; padding: 1.1rem 1.25rem; margin: 1.75rem 0 0 0; }
+        .diff-card .diff-title { font-size: 0.86rem; font-weight: 700; color: #991b1b; margin-bottom: 0.8rem; }
+        .diff-card table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+        .diff-card th { text-align: left; background: #fef2f2; color: #991b1b; padding: 0.5rem 0.75rem; font-size: 0.74rem; border-bottom: 1px solid #fecaca; }
+        .diff-card td { padding: 0.55rem 0.75rem; border-bottom: 1px solid #fde2e2; color: #374151; vertical-align: top; line-height: 1.65; }
+        .diff-card tr:last-child td { border-bottom: none; }
+        .diff-card td:first-child { font-weight: 700; color: #111827; white-space: nowrap; }
+        .data-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; margin: 1rem 0; }
+        .data-table thead th { background: #f9fafb; padding: 0.55rem 0.9rem; text-align: left; font-weight: 700; color: #374151; border-bottom: 2px solid #e5e7eb; font-size: 0.73rem; letter-spacing: 0.03em; }
+        .data-table .nw { white-space: nowrap; }
+        .data-table tbody td { padding: 0.55rem 0.9rem; border-bottom: 1px solid #f3f4f6; color: #4b5563; vertical-align: top; }
+        .note { font-size: 0.8rem; color: #6b7280; background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 0.5rem; padding: 0.6rem 1rem; margin-top: 0.5rem; }
+        .diagram-wrap { margin: 1.5rem 0; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 1.1rem; overflow-x: auto; }
+        .diagram-title { font-size: 0.85rem; font-weight: 700; color: #374151; margin-bottom: 0.9rem; }
+        .flow-row { display: flex; align-items: stretch; gap: 0.5rem; flex-wrap: wrap; }
+        .flow-box { flex: 1 1 140px; border: 1.5px solid #2563eb; background: #eff6ff; border-radius: 0.6rem; padding: 0.7rem 0.85rem; }
+        .flow-box.red { border-color: #ef4444; background: #fef2f2; }
+        .flow-box.green { border-color: #059669; background: #f0fdf4; }
+        .flow-box.gray { border-color: #9ca3af; background: #f9fafb; }
+        .flow-box.purple { border-color: #7c3aed; background: #faf5ff; }
+        .flow-box.dashed { border-style: dashed; }
+        .flow-box h4 { font-size: 0.83rem; font-weight: 700; margin-bottom: 0.3rem; color: #1f2937; }
+        .flow-box p { font-size: 0.74rem; color: #4b5563; line-height: 1.5; margin: 0; }
+        .flow-box ul { font-size: 0.74rem; color: #4b5563; line-height: 1.55; padding-left: 1.1rem; margin: 0; }
+        .flow-arrow { display: flex; align-items: center; justify-content: center; color: #9ca3af; font-size: 1.15rem; flex: 0 0 auto; padding: 0 0.15rem; }
+        .flow-plus { display: flex; align-items: center; justify-content: center; color: #6b7280; font-size: 1.1rem; font-weight: 700; flex: 0 0 auto; padding: 0 0.15rem; }
+        .flow-src { font-size: 0.68rem; font-weight: 700; color: #6d28d9; margin-bottom: 0.25rem; }
+        .compare-wrap { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin: 1rem 0; }
+        .compare-box { flex: 1 1 150px; border-radius: 0.6rem; padding: 0.9rem 1rem; text-align: center; }
+        .compare-box.low { border: 1.5px solid #9ca3af; background: #f9fafb; }
+        .compare-box.mid { border: 1.5px solid #2563eb; background: #eff6ff; }
+        .compare-box.red { border: 1.5px solid #ef4444; background: #fef2f2; }
+        .compare-box .compare-label { font-size: 0.72rem; color: #6b7280; margin-bottom: 0.4rem; }
+        .compare-box .compare-value { font-size: 1.15rem; font-weight: 800; color: #111827; }
+        .compare-arrow { font-size: 1.3rem; color: #9ca3af; flex: 0 0 auto; }
+        .cmp-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+        .cmp-col { border-radius: 0.6rem; padding: 0.9rem 1rem; }
+        .cmp-col.gray { border: 1.5px solid #9ca3af; background: #f9fafb; }
+        .cmp-col.blue { border: 1.5px solid #2563eb; background: #eff6ff; }
+        .cmp-col h4 { font-size: 0.85rem; font-weight: 700; color: #1f2937; margin-bottom: 0.4rem; }
+        .cmp-col ul { font-size: 0.78rem; color: #4b5563; line-height: 1.6; padding-left: 1.1rem; }
+        .bar-row { display: flex; align-items: center; gap: 0.75rem; margin: 0.5rem 0; }
+        .bar-label { flex: 0 0 190px; font-size: 0.78rem; color: #374151; }
+        .bar-track { flex: 1; background: #f3f4f6; border-radius: 0.4rem; height: 1.6rem; }
+        .bar-fill { height: 100%; border-radius: 0.4rem; background: #2563eb; }
+        .bar-val { flex: 0 0 170px; font-size: 0.78rem; font-weight: 700; color: #111827; }
+        .tl { border-left: 3px solid #d1d5db; margin: 1rem 0 1rem 0.5rem; padding-left: 1.4rem; }
+        .tl-item { position: relative; margin-bottom: 0.95rem; }
+        .tl-item::before { content: ""; position: absolute; left: -1.95rem; top: 0.5rem; width: 0.75rem; height: 0.75rem; border-radius: 50%; background: #7c3aed; }
+        .tl-item.red::before { background: #ef4444; }
+        .tl-date { font-weight: 700; font-size: 0.86rem; color: #111827; }
+        .tl-text { font-size: 0.8rem; color: #4b5563; line-height: 1.6; }
+        .src-voice { font-size: 0.74rem; color: #6b7280; font-weight: 600; margin-left: 0.3rem; white-space: nowrap; }
+        .jump-link { display: inline-block; font-size: 0.74rem; font-weight: 700; color: #6d28d9; background: #f5f3ff; border: 1px solid #c4b5fd; border-radius: 9999px; padding: 0.12rem 0.7rem; text-decoration: none; margin-left: 0.4rem; white-space: nowrap; }
+        .jump-link:hover { background: #7c3aed; color: #ffffff; }
+        .name-note { font-size: 0.8rem; color: #4b5563; background: #f9fafb; border: 1px dashed #c4b5fd; border-radius: 0.5rem; padding: 0.55rem 1rem; margin: -0.2rem 0 0.9rem 1.5rem; }
+        .ref-card { background: #ffffff; border-radius: 1rem; border: 1px dashed #9ca3af; margin: 3rem 0 2rem 0; padding: 2rem 2.5rem; scroll-margin-top: 1rem; }
+        .ref-card .ref-title { font-size: 1.1rem; font-weight: 700; color: #374151; margin-bottom: 0.4rem; }
+        .ref-card a { color: #6d28d9; word-break: break-all; }
+        .page-footer { margin-top: 4rem; padding: 2.5rem 0; border-top: 1px solid #e5e7eb; text-align: center; font-size: 0.75rem; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.1em; }
+        @media (max-width: 720px) {
+            .flow-row { flex-direction: column; }
+            .flow-arrow, .flow-plus { transform: rotate(90deg); padding: 0.2rem 0; }
+            .compare-wrap { flex-direction: column; }
+            .compare-arrow { transform: rotate(90deg); }
+            .cmp-2 { grid-template-columns: 1fr; }
+            .bar-row { flex-wrap: wrap; }
+            .bar-label, .bar-val { flex: 1 1 100%; }
+            .diff-card td:first-child { white-space: normal; }
+        }
+        @media (max-width: 768px) {
+            .layout { flex-direction: column; }
+            .sidebar { width: 100%; height: auto; position: relative; border-right: none; border-bottom: 1px solid #e5e7eb; padding: 1.25rem 0 1rem 0; }
+            .sidebar-card { display: none; }
+            .main { padding: 0 1.25rem 3rem 1.25rem; }
+            .page-header { padding: 2rem 0 1.5rem 0; }
+            .page-title { font-size: 1.5rem; }
+            .section-card, .ref-card { padding: 1.5rem; }
+            .sidebar-links { flex-direction: row; flex-wrap: wrap; padding: 0 0.75rem; gap: 0.25rem; }
+            .sidebar-link, .sidebar-sublink { margin: 0; padding: 0.3rem 0.7rem; font-size: 0.7rem; }
+            .sidebar-label { padding: 0 1rem; }
+            .name-note { margin-left: 0; }
+        }
+    </style>
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar">
+        <div style="margin:0 0 1.2rem 1rem;"><a href="../" class="back-btn">戻る</a></div>
+        <p class="sidebar-label">INDEX / 目次</p>
+        <div class="sidebar-links">
+            <a href="#s1" class="sidebar-link">1. 料金プランと基本仕様</a>
+            <a href="#s2" class="sidebar-link">2. AI社員の仕様と役割</a>
+            <a href="#s3" class="sidebar-link">3. 外部サービス連携</a>
+            <a href="#s4" class="sidebar-link">4. エクセル管理システムの現状とCODATI連携</a>
+            <a href="#s5" class="sidebar-link">5. IP電話・デジタルFAX連携とナレッジ化</a>
+            <a href="#s6" class="sidebar-link">6. 助成金の活用計画</a>
+            <a href="#s7" class="sidebar-link">7. 次回アクションと年内スケジュール</a>
+            <a href="#ref" class="sidebar-link">参考情報：永井デザインのグループについて</a>
+        </div>
+        <div class="sidebar-card">
+            <p class="sidebar-card-title">会議情報</p>
+            <div class="sidebar-card-row"><span>会議名:</span><span>CODATI会議：永井デザイン</span></div>
+            <div class="sidebar-card-row"><span>日時:</span><span>2026年12月9日（水）15:00〜</span></div>
+            <div class="sidebar-card-row"><span>形式:</span><span>対面（永井デザインの事務所）</span></div>
+            <div class="sidebar-card-stack"><span>クライアント:</span><span class="v">有限会社 永井デザイン企画</span></div>
+            <div class="sidebar-card-stack"><span>出席者:</span><span class="v">TOKIWAGI：清・高田・田子<br>永井デザイン：山口氏<br>同席：上村氏（スマイルタンク、仲介者）</span></div>
+        </div>
+    </aside>
+
+    <div class="main">
+        <header class="page-header">
+            <span class="badge">MEETING MINUTES</span>
+            <h1 class="page-title">CODATI会議：永井デザイン（2026年12月9日）</h1>
+            <p class="page-subtitle">スタートプラン（AI社員2名）での導入を提案 / 20年使っているエクセルを残したままのCODATI連携 / IP電話・デジタルFAXの文字起こしと社内共通掲示板 / 東京都「デジタルツール導入支援事業」の活用、申請締め切りは1月28日（木）　詳細記録</p>
+        </header>
+
+        <p class="legend">資料は、打ち合わせの音声データ（NotebookLMで文字起こししたもの）と、補足のメモです。音声データにだけある内容は「（音声データより）」、メモにだけある内容は「（メモより）」と示します。注記のない項目は、両方にある内容です。「料金表より」とある数字は、CODATIの「サービス・標準料金表」の記載です。各章の一番下の赤いカードは、会議の内容と料金表との違いです。</p>
+
+        <!-- 1 -->
+        <section id="s1" class="section-card">
+            <div class="section-head">
+                <div class="section-bar bar-purple"></div>
+                <h2 class="section-title purple">1. 料金プランと基本仕様</h2>
+            </div>
+
+            <p class="sub-heading">(1) 提案したプラン</p>
+            <ul class="dot-list">
+                <li>CODATIには、3つの料金プランがある。今回の永井デザインの要件（特定の業務フロー1つの自動化）であれば、「スタートプラン」で十分に対応できるとして提案した。<span class="src-voice">（音声データより）</span></li>
+                <li>スタートプランは、特定の業務（受発注管理、見積書〜入稿指示のフローなど）1つに対応し、標準で「AI社員2名まで」が含まれる。<span class="src-voice">（音声データより）</span></li>
+                <li>費用は、導入費用（初期費用）と月額費用（ランニング費用）に分かれる。<span class="src-voice">（音声データより）</span></li>
+                <li>打ち合わせで取り上げた項目：プラン別のできる・できない、会計処理について、管理系、オプションについて、サポートと伴走について。<span class="src-voice">（メモより）</span></li>
+            </ul>
+
+            <p class="sub-heading">(2) AI社員の追加 <span class="src-voice">（音声データより）</span></p>
+            <ul class="dot-list">
+                <li>AI社員を3名以上に増やす場合は、1名追加につき「初期費用20万円／月額費用5万円」がかかる。</li>
+            </ul>
+
+            <p class="sub-heading">(3) アカウント数と同時アクセス</p>
+            <ul class="dot-list">
+                <li>基本料金の範囲で、最大50アカウントまで発行・利用できる。永井デザインの社内規模であれば、十分に収まる。</li>
+                <li>システムの仕様上、「1秒間に10名以上が同時にリクエストする」と、一時停止するリスクがある。通常の運用（10〜20名規模）では、1秒単位でリクエストが重なることはほぼないため、実際の支障はない。</li>
+            </ul>
+
+            <p class="sub-heading">(4) AIエンジン</p>
+            <ul class="dot-list">
+                <li>CODATIは、背景で約130種類のAIエンジンと接続できる。用途やコストに応じて、最適なものを選んで組み込む（基本はChatGPT系）。</li>
+                <li>高度なデータ分析や複雑な要約が必要な場合は、上位のモデルやClaudeへ切り替えることもできる。<span class="src-voice">（音声データより）</span></li>
+                <li>使うAIは、CODATIがクライアントで使っているAIを使う、もしくは、条件に沿ってTOKIWAGIが提案するAI。</li>
+                <li>将来的に、画像生成の機能などが加わる可能性もある。<span class="src-voice">（音声データより）</span></li>
+            </ul>
+
+            <div class="diagram-wrap">
+                <p class="diagram-title">料金の構成と、今回の導入の方針</p>
+                <div class="flow-row">
+                    <div class="flow-box purple">
+                        <p class="flow-src">料金表より（税別）</p>
+                        <h4>スタートプラン（START）</h4>
+                        <ul><li>初期導入費 200万円</li><li>月額利用料 20万円</li><li>AI社員 2名</li><li>標準外部サービス連携 2種類</li></ul>
+                    </div>
+                    <div class="flow-plus">＋</div>
+                    <div class="flow-box purple">
+                        <p class="flow-src">会議の内容</p>
+                        <h4>スタートプランの中身</h4>
+                        <ul><li>特定の業務フロー1つ</li><li>AI社員 2名まで</li><li>最大50アカウント</li></ul>
+                    </div>
+                    <div class="flow-plus">＋</div>
+                    <div class="flow-box purple dashed">
+                        <p class="flow-src">会議の内容</p>
+                        <h4>追加オプション</h4>
+                        <ul><li>AI社員1名追加につき</li><li>初期費用 20万円</li><li>月額費用 5万円</li></ul>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-box green">
+                        <h4>導入の方針</h4>
+                        <p>まずスタートプラン（AI社員2名枠）で導入を始め、別の部署や新しい業務に広げる段階で、追加オプションを検討する</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="box-gray">
+                <p class="box-label">永井デザインからの要望・確認事項</p>
+                <ul class="dot-list" style="margin-bottom:0;">
+                    <li><strong>AI社員の人数：</strong>スタートプランの「AI社員2名」で、今の業務（受発注管理・エクセル連携）が足りるかを確認した。「現状の当社業務であれば2名あれば十分対応可能であり問題ない」と判断した。</li>
+                    <li><strong>AI社員の動き方：</strong>「AI社員を2名配置しても同一処理の精度が2倍に上がるわけではなく、業務フローの分岐やユニットごとに担当を分ける仕組みである」という説明を受けて、理解した。</li>
+                    <li><strong>導入の枠：</strong>まずスタートプラン（AI社員2名枠）で導入を始め、将来、別の部署や新しい業務に広げる段階で、追加オプションを検討する方針とした。</li>
+                </ul>
+            </div>
+
+            <div class="diff-card">
+                <p class="diff-title">会議の内容と料金表との違い：AI社員の追加費用</p>
+                <table>
+                    <thead><tr><th>項目</th><th>会議の内容</th><th>料金表（オプション料金）</th></tr></thead>
+                    <tbody>
+                        <tr><td>AI社員1名追加</td><td>初期費用20万円／月額費用5万円</td><td>初期費用20万円〜／月額費用5万円〜（税別）</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 2 -->
+        <section id="s2" class="section-card">
+            <div class="section-head">
+                <div class="section-bar bar-purple"></div>
+                <h2 class="section-title purple">2. AI社員の仕様と役割</h2>
+            </div>
+
+            <p class="sub-heading">(1) 配置のしかたと、業務の割り当て</p>
+            <ul class="dot-list">
+                <li>スタートプランでは、2名までのAI社員が標準で使える。AI社員は、業務フロー（受発注管理など）の分岐やユニットごとに作成・配置して使う。<span class="src-voice">（音声データより）</span></li>
+                <li>AI社員を増やしたとしても、作業の効率が上がるわけではない。AI社員は、業務の単位ごとに区分けしている。</li>
+                <li>1つの業務フローに対して、同時に動くのは1名。2名配置しても、同じ処理の精度が直接上がるわけではなく、業務の切り分けごとに担当を置く考え方。<span class="src-voice">（音声データより）</span></li>
+                <li>活用例：他社の事例では、グループ会社全体で導入し、「1社で3名、もう1社で簡単な業務用に1名」という形で切り分けて運用している。<span class="src-voice">（音声データより）</span></li>
+                <li>社員追加ページ。<span class="src-voice">（メモより）</span></li>
+            </ul>
+
+            <div class="diagram-wrap">
+                <p class="diagram-title">AI社員の配置の考え方（業務の単位ごとに1名）</p>
+                <div class="flow-row">
+                    <div class="flow-box purple"><h4>業務フロー</h4><p>受発注管理など</p></div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-box purple"><h4>業務の単位（ユニット）A</h4><p>AI社員 1名が担当</p></div>
+                    <div class="flow-box purple"><h4>業務の単位（ユニット）B</h4><p>AI社員 1名が担当</p></div>
+                </div>
+                <p class="note" style="margin-top:0.7rem;">同じ処理に2名を置いても、精度が2倍になるわけではない。業務の切り分けごとに担当を置く。</p>
+            </div>
+
+            <p class="sub-heading">(2) 主に担当する業務 <span class="src-voice">（音声データより）</span></p>
+            <ul class="dot-list">
+                <li><strong>メールの解析と、エクセルへの自動転記：</strong>届いた注文メールなどの内容を解析し、今あるエクセルの管理シートへ、自動で入力・反映する。<a class="jump-link" href="#s4">第4章へ</a></li>
+                <li><strong>電話・FAXの要約と共有：</strong>IP電話やデジタルFAXから取り込んだ音声データを文字起こしし、要約して社内共通掲示板に投稿し、ナレッジとしてためていく。<a class="jump-link" href="#s5">第5章へ</a></li>
+                <li><strong>社内の文脈の学習：</strong>ためたナレッジややり取りを読み込ませて、業界の用語や自社の文脈を理解させる。</li>
+            </ul>
+
+            <p class="sub-heading">(3) 学習（AI社員の成長）</p>
+            <ul class="dot-list">
+                <li>ためたナレッジややり取りを読み込ませることで、印刷・デザイン特有の専門用語、顧客名、自社独自の運用の文脈（担当者の存在など）を理解させ、文字起こし・要約・質疑応答の精度と対応力を、段階的に上げていく。<span class="src-voice">（音声データより）</span></li>
+                <li>山口氏が個人で契約・活用しているClaudeなどの上位のAIモデルやプロンプトの構成を、CODATIに連携・読み込ませる。<span class="src-voice">（音声データより）</span></li>
+                <li>使うAIは、CODATIがクライアントで使っているAIを使う、もしくは、条件に沿ってTOKIWAGIが提案するAI。</li>
+                <li>「システム 一緒に育てていく」<span class="src-voice">（メモより）</span></li>
+            </ul>
+
+            <div class="diagram-wrap">
+                <p class="diagram-title">AI社員の成長の流れ</p>
+                <div class="flow-row">
+                    <div class="flow-box purple"><h4>ためる</h4><p>ナレッジ・やり取り・山口氏が使っているAIのプロンプトの構成</p></div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-box purple"><h4>読み込ませる</h4><p>CODATIに連携・読み込み</p></div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-box purple"><h4>理解させる</h4><p>専門用語・顧客名・社内の文脈（担当者の存在など）</p></div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-box purple"><h4>精度が上がる</h4><p>文字起こし・要約・質疑応答の精度を段階的に向上</p></div>
+                </div>
+            </div>
+
+            <div class="box-gray">
+                <p class="box-label">永井デザインからの要望・確認事項</p>
+                <ul class="dot-list" style="margin-bottom:0;">
+                    <li><strong>山口氏が使っているAIとの連携：</strong>山口氏が個人で契約・活用しているClaudeなどの上位モデルをCODATIに接続し、印刷・デザインの専門用語、顧客名、社内の文脈（担当者の存在など）を理解させて、要約や質疑応答の精度を高めたいと期待している。</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 3 -->
+        <section id="s3" class="section-card">
+            <div class="section-head">
+                <div class="section-bar bar-blue"></div>
+                <h2 class="section-title blue">3. 外部サービス連携</h2>
+            </div>
+
+            <p class="sub-heading">(1) 標準で用意されている連携</p>
+            <ul class="dot-list blue-markers">
+                <li><strong>メール：</strong>Outlookとの連携は、基本の機能に入っている。</li>
+                <li><strong>コミュニケーションツール：</strong>LINE公式やSlackなど、直接つなげる連携口が用意されている。<span class="src-voice">（音声データより）</span></li>
+                <li><strong>一般的なSaaS：</strong>freee会計やマネーフォワードなど、広く使われている会計・管理のSaaSには、標準の連携口が用意されている。<span class="src-voice">（音声データより）</span></li>
+                <li><strong>ファイル：</strong>CODATIの基本の機能にファイル管理があり、PDFやCSVの取り込み・読み込みに標準で対応している。</li>
+                <li>API連携など、外部との連携について。<span class="src-voice">（メモより）</span></li>
+            </ul>
+
+            <p class="sub-heading">(2) 入稿データの画面での表示</p>
+            <ul class="dot-list blue-markers">
+                <li>入稿に対して、画面で見せるのはPDFのみ。</li>
+                <li>Illustrator（.ai）のデータは、そのままでは画面に表示できない。PDFプレビューの変換設定がされているファイルであれば、画面上で見られる。<span class="src-voice">（音声データより）</span></li>
+            </ul>
+
+            <p class="sub-heading">(3) 個別のシステムとの連携と、その費用</p>
+            <ul class="dot-list blue-markers">
+                <li>一般的なSaaSは連携できるが、カスタマイズされたものや特定のものになると、システム会社との連携になる。</li>
+                <li>一般に流通しているSaaSやシステムとの連携であれば、大がかりな開発は発生せず、「数万円程度の微調整費」でつなげられる。<span class="src-voice">（音声データより）</span></li>
+                <li>他社で数千万円をかけて独自に開発したような、特殊なカスタマイズのシステムとの連携には、個別の開発の見積もりが必要になる。<span class="src-voice">（音声データより）</span></li>
+            </ul>
+
+            <p class="sub-heading">(4) 今回の導入で検討している個別の連携</p>
+            <ul class="dot-list blue-markers">
+                <li><strong>今あるエクセルの管理シート：</strong>約20年使っている見積もり・受発注用のエクセルに、届いたメールの内容を自動で書き込む連携が、初期導入（PoC）の大きなポイント。<span class="src-voice">（音声データより）</span><a class="jump-link" href="#s4">第4章へ</a></li>
+                <li><strong>デジタルFAX・IP電話（カイクラなど）：</strong>永井デザインが連携したいもの。接続は可能と思われるが、中身の仕様を見てから再度ヒアリングしていくことが必須。<a class="jump-link" href="#s5">第5章へ</a></li>
+            </ul>
+
+            <p class="sub-heading">(5) 定型の問い合わせへの自動返信</p>
+            <ul class="dot-list blue-markers">
+                <li>顧客からのよくある質問・決まった質問に対して、メールや連携ツールで自動返信させることができる。</li>
+                <li>担当者（山口氏など）の過去のメール履歴を読み込ませて、定型文のパターンを抜き出し、精度の高い自動返信の仕組みを組む計画。<span class="src-voice">（音声データより）</span></li>
+            </ul>
+
+            <div class="diagram-wrap">
+                <p class="diagram-title">外部サービス連携の全体像（会議の内容）</p>
+                <div class="flow-row">
+                    <div class="flow-box">
+                        <h4>標準で用意されている連携</h4>
+                        <ul><li>Outlook</li><li>LINE公式・Slack</li><li>freee会計・マネーフォワード</li><li>PDF・CSVの取り込み（ファイル管理）</li></ul>
+                    </div>
+                    <div class="flow-box">
+                        <h4>今回検討している個別の連携</h4>
+                        <ul><li>今あるエクセルの管理シート</li><li>デジタルFAX</li><li>IP電話（カイクラなど）※中身の仕様を見てから再度ヒアリング</li></ul>
+                    </div>
+                    <div class="flow-box gray">
+                        <h4>個別の開発見積もりが必要</h4>
+                        <ul><li>他社で数千万円をかけて独自に開発したような、特殊なカスタマイズのシステム</li></ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="box-gray">
+                <p class="box-label">永井デザインからの要望・確認事項</p>
+                <ul class="dot-list" style="margin-bottom:0;">
+                    <li><strong>メールの自動返信：</strong>「現場でよく発生する決まった質問に対し、メール等で自動的に返信できる機能を組み込むことは可能か？」と質問した。</li>
+                    <li><strong>回答：</strong>「もちろん対応可能であり、初期導入計画の中に組み込んでいる」との回答。山口氏などの過去の送信メールをCODATIに学習させて、返信のパターンを作っていくことで合意した。</li>
+                    <li>よくある問い合わせに対して、返信文を自動で作成・送信できる機能を組み込んでほしい。山口氏などの過去の送信メールの履歴から定型文のパターンを抜き出し、自然な返信文を作ってほしいと考えている。</li>
+                </ul>
+            </div>
+
+            <div class="diff-card">
+                <p class="diff-title">会議の内容と料金表との違い：標準連携の範囲と、連携の追加費用</p>
+                <table>
+                    <thead><tr><th>項目</th><th>会議の内容</th><th>料金表</th></tr></thead>
+                    <tbody>
+                        <tr><td>標準連携の範囲</td><td>Outlook、LINE公式、Slack、freee会計、マネーフォワードなどに、標準の連携口が用意されている</td><td>STARTの標準外部サービス連携は「2種類」。連携の候補は、メール（Gmail・Google Workspace、Outlook・Microsoft 365）、ファイル管理（Google Drive、OneDrive・SharePoint）、コミュニケーション（LINE公式アカウント、Slack、Microsoft Teams）、データ取込（CSV・Excel）。会計・財務は「個別連携」に分類</td></tr>
+                        <tr><td>連携の追加費用</td><td>一般に流通しているシステムなら「数万円程度の微調整費」</td><td>標準外部サービス連携の追加は、初期費用10万円〜／月額費用1万円〜（税別）。STARTでは、既存業務システム連携・独自API連携は「別途見積」、個別システム連携は「個別見積」</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 4 -->
+        <section id="s4" class="section-card">
+            <div class="section-head">
+                <div class="section-bar bar-blue"></div>
+                <h2 class="section-title blue">4. エクセル管理システムの現状とCODATI連携</h2>
+            </div>
+            <p class="section-intro"><strong style="color:#111827;">位置づけ：CODATI側としてはエクセルをなくしてほしいが、永井デザインの慣習であるため、代替案を模索している位置づけ。</strong></p>
+
+            <p class="sub-heading">(1) 今のエクセルの運用</p>
+            <ul class="dot-list blue-markers">
+                <li>約20年にわたって、マクロ・VBAを組み込んだエクセルのファイルを、基幹の管理システムとして使っている。<span class="src-voice">（音声データより）</span></li>
+                <li>見積もりを送る、入稿、発注まで、このエクセルに格納している。単なる計算シートではなく、見積書の作成、発注書の発行、デザイナー向けの「指示書（入稿指示）」の作成、過去の見積データの検索、全社の「月次売上算出」まで、事業全体の根幹を担っている。</li>
+                <li>計7名が、このシステムを使っている。各自のPCに原本のファイルをコピーして、それぞれ手で入力している。</li>
+            </ul>
+            <p class="name-note">注釈：音声データで名前が出た方は、北川氏、三枝氏、初見氏、斎藤氏、牧氏。どなたがどの担当かは、未確定。</p>
+            <ul class="dot-list blue-markers">
+                <li>岡山の本部・グループ会社から永井デザインへ発注するときも、同じ形式のエクセルのシートでやり取りしている。<span class="src-voice">（音声データより）</span></li>
+                <li>上長の承認の段階は組み込まれておらず、担当者が作成したあと、そのまま外部への発注・PDFの送付に進む。<span class="src-voice">（音声データより）</span></li>
+            </ul>
+
+            <p class="sub-heading">(2) 現場で起きている課題</p>
+            <ul class="dot-list blue-markers">
+                <li><strong>手入力の手間：</strong>顧客名、住所、電話番号、注文の内容などを、毎回メールなどから手で打ち込んでいる。</li>
+                <li><strong>誤配送のトラブル：</strong>注文メールから手入力で最初のデータを作ったあと、「納品先の住所が変更になった」という連絡メールが入っても、エクセル側の修正の共有が漏れ、旧住所へ商品をそのまま出荷・誤配送してしまう障害が起きている。<span class="src-voice">（音声データより）</span></li>
+                <li><strong>案件の進捗が見えない：</strong>見積番号（例：162-6465や9999など）で過去の見積ファイルは検索できるが、その案件が今「見積中・受注済・入稿完了・納品完了」のどこにあるかが、社内全体からぱっと見て分からない（担当者の頭の中にしかない）。<span class="src-voice">（音声データより）</span></li>
+            </ul>
+
+            <div class="diagram-wrap">
+                <p class="diagram-title">誤配送が起きる流れ</p>
+                <div class="flow-row">
+                    <div class="flow-box gray"><h4>注文メール</h4><p>顧客名・住所・注文内容など</p></div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-box gray"><h4>手入力</h4><p>エクセルに最初のデータを作る</p></div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-box gray"><h4>納品先変更のメール</h4><p>「納品先の住所が変更になった」</p></div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-box red"><h4>修正の共有漏れ</h4><p>エクセル側に反映されない</p></div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-box red"><h4>旧住所へ出荷</h4><p>誤配送</p></div>
+                </div>
+            </div>
+
+            <p class="sub-heading">(3) CODATI導入による連携・活用プラン</p>
+            <ul class="dot-list blue-markers">
+                <li>エクセルを起点とした今の運用を変えず、CODATIがエクセルに情報を取りに行く。</li>
+                <li><strong>①使い慣れた画面を残す：</strong>長年定着したエクセルを急に廃止せず、まずは「入力・確認の画面」として、そのまま残す。<span class="src-voice">（音声データより）</span></li>
+                <li><strong>②メールの解析と、セルへの自動書き込み：</strong>届いた注文・指示のメールをCODATIが取得・解析し、エクセルの指定のセルへ、顧客情報・住所・注文内容を自動で書き込む。手作業の負担と、転記ミス・共有漏れを防ぐ。<span class="src-voice">（音声データより）</span></li>
+                <li><strong>③社内に専用連携PCを1台置く：</strong>見積の共有はできないが、アーカイブにあるので、専用連携PCで連携させていく。各担当者のPC内のエクセルは外部と連携できないため、社内にデータの受け渡し用の専用PCを1台置き、CODATIと常にデータを連携・共有する。専用連携PCは、CODATIがエクセルを見に行くときの中継用。</li>
+                <li><strong>④進捗の監視と見える化：</strong>エクセル上のデータ（見積番号、金額、ステータスなど）をCODATI側で常にとらえて監視し、社内の全員が、Webやダッシュボード上で、案件の進み具合や入力エラーをひと目で確認・検索できるようにする。<span class="src-voice">（音声データより）</span></li>
+                <li>トリガーの設定、エクセル管理について。<span class="src-voice">（メモより）</span></li>
+            </ul>
+
+            <div class="diagram-wrap">
+                <p class="diagram-title">CODATIとエクセルの連携（エクセルを起点とした今の運用は変えない）</p>
+                <div class="flow-row">
+                    <div class="flow-box"><h4>注文・指示のメール</h4><p>顧客情報・住所・注文内容</p></div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-box purple"><h4>CODATI</h4><p>メールを取得・解析。エクセルに情報を取りに行く</p></div>
+                    <div class="flow-arrow">⇄</div>
+                    <div class="flow-box green"><h4>専用連携PC（社内に1台）</h4><p>CODATIがエクセルを見に行くときの中継用。準備することで同意</p></div>
+                    <div class="flow-arrow">⇄</div>
+                    <div class="flow-box"><h4>エクセル</h4><p>今の運用のまま。入力・確認の画面として残す</p></div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-box purple"><h4>進捗・入力エラーの見える化</h4><p>社内の全員がWeb・ダッシュボードで確認・検索</p></div>
+                </div>
+            </div>
+
+            <p class="sub-heading">(4) 岡山の本部との比較と、今回の進め方</p>
+            <ul class="dot-list blue-markers">
+                <li>岡山の本部・グループ会社では、3年後の導入を目指して、数億円規模のクラウドの基幹システムの刷新を進めている。</li>
+                <li>1日3時間に及ぶ詳しいヒアリングなどで、現場から大きな不満・ブーイングが出ている。<span class="src-voice">（音声データより）</span></li>
+                <li>永井デザインとしては、現場の混乱と負担を避けるため、「20年使い慣れたエクセルを活かしつつ、裏側をCODATIで自動化・監視する」という、軽くて実際に効く進め方を選んだ。<span class="src-voice">（音声データより）</span></li>
+            </ul>
+
+            <div class="diagram-wrap">
+                <p class="diagram-title">岡山の本部と、永井デザインの進め方</p>
+                <div class="cmp-2">
+                    <div class="cmp-col gray">
+                        <h4>岡山の本部・グループ会社</h4>
+                        <ul><li>数億円規模のクラウドの基幹システムの刷新</li><li>3年後の導入を目指す</li><li>1日3時間に及ぶヒアリングで、現場から大きな不満</li></ul>
+                    </div>
+                    <div class="cmp-col blue">
+                        <h4>永井デザイン</h4>
+                        <ul><li>20年使い慣れたエクセルを活かす</li><li>裏側をCODATIで自動化・監視する</li><li>現場の混乱と負担を避ける</li></ul>
+                    </div>
+                </div>
+            </div>
+
+            <p class="sub-heading">(5) 導入のスケジュール（PoC） <span class="src-voice">（音声データより）</span></p>
+            <ul class="dot-list blue-markers">
+                <li>入口のデータの受け渡しのルール・仕様（エクセル連携とメール連携）が決まったあと、約2ヶ月で試作（PoC）を作り、実務での検証を始められる見通し。</li>
+            </ul>
+
+            <div class="box-gray">
+                <p class="box-label">永井デザインからの要望・確認事項</p>
+                <ul class="dot-list" style="margin-bottom:0;">
+                    <li><strong>手入力と誤配送：</strong>「メールから顧客情報や注文内容を拾ってエクセルに自動反映してもらえるだけで大変ありがたい。特に納品先変更の共有漏れによる誤配送を防ぎたい」と、強い改善の要望を示した。</li>
+                    <li><strong>今の画面のまま：</strong>「現場が20年間使い慣れているエクセルの仕組みをいきなり変えるのはハードルが高いため、入力口としてそのまま活用しつつ自動化したい」という、現場の目線の意向を示した。</li>
+                    <li><strong>進捗の見える化：</strong>見積や発注などは書面を検索で見られるが、どの業務がどれだけ進んでいるのかが、今のエクセルでは見えづらい。これが、今回CODATIに求められていることの一つ。「見積番号に対して案件が今どこまで進んでいるか（受注・納品完了等）を社内全員が確認できるようにしたい」との要望。</li>
+                    <li><strong>現場に負担をかけない効率化：</strong>岡山の本部のように数億円をかけて現場に負担をかける大規模な改修ではなく、使い慣れたエクセルを活かした、軽くて実際に効くシステムで効率化したいという意向。</li>
+                    <li><strong>社内の準備：</strong>CODATIとエクセルを安全に連携・共有するため、社内に「連携用の専用PC 1台」を確保・セットアップする準備を進めることで同意した。</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 5 -->
+        <section id="s5" class="section-card">
+            <div class="section-head">
+                <div class="section-bar bar-blue"></div>
+                <h2 class="section-title blue">5. IP電話・デジタルFAX連携とナレッジ化</h2>
+            </div>
+
+            <p class="sub-heading">(1) 受注の経路 <span class="src-voice">（音声データより）</span></p>
+            <ul class="dot-list blue-markers">
+                <li>印刷・デザイン業界の商習慣として、今も受注全体の「約3割（30%程度）」がFAXで届いている。</li>
+                <li>一部の取引先から、「USBメモリを店舗・オフィスへ直接持ってきて『これ作って』と注文する」ケースが、「約0.5割（5%程度）」残っている。</li>
+            </ul>
+
+            <div class="diagram-wrap">
+                <p class="diagram-title">受注の経路（受注全体に対する割合）</p>
+                <div class="bar-row"><div class="bar-label">FAX</div><div class="bar-track"><div class="bar-fill" style="width:30%;"></div></div><div class="bar-val">約3割（30%程度）</div></div>
+                <div class="bar-row"><div class="bar-label">USBメモリの持ち込み</div><div class="bar-track"><div class="bar-fill" style="width:5%;"></div></div><div class="bar-val">約0.5割（5%程度）</div></div>
+                <div class="bar-row"><div class="bar-label">そのほかの経路</div><div class="bar-track"></div><div class="bar-val" style="color:#6b7280;">記載なし</div></div>
+                <p class="note" style="margin-top:0.6rem;">棒の長さは、受注全体を100%として表している。残りの経路の内訳は、資料に記載がない。</p>
+            </div>
+
+            <p class="sub-heading">(2) 複合機と電話機器</p>
+            <ul class="dot-list blue-markers">
+                <li>FAX（複合機）は、富士通製を使っている。</li>
+                <li>電子FAXの受信機能はあるが、社内で使いこなせておらず、今はすべて「紙での出力」に戻している。<span class="src-voice">（音声データより）</span></li>
+                <li>電話対応の効率化と、録音・データ化のため、IP電話のサービス（「カイクラ」など）の導入を検討している。</li>
+            </ul>
+
+            <p class="sub-heading">(3) IP電話・FAXとの接続</p>
+            <ul class="dot-list blue-markers">
+                <li>永井デザインが連携したいものは、IP電話とFAXのデータ。</li>
+                <li>接続は可能と思われるが、中身の仕様を見てから再度ヒアリングしていくことが必須。</li>
+            </ul>
+
+            <p class="sub-heading">(4) 文字起こし・要約と、社内共通掲示板</p>
+            <ul class="dot-list blue-markers">
+                <li>カイクラなどのIP電話から取り込んだ通話の音声データや、デジタルFAXの受信データを、CODATIがすぐに自動で文字起こしし、要約文を作る。</li>
+                <li>作った要約は、「社内共通掲示板」へ自動で投稿・蓄積し、社内全体でいつでも参照できるナレッジにする。<span class="src-voice">（音声データより）</span></li>
+            </ul>
+
+            <p class="sub-heading">(5) 期待する効果 <span class="src-voice">（音声データより）</span></p>
+            <ul class="dot-list blue-markers">
+                <li><strong>「言った・言わない」のトラブルを防ぐ：</strong>電話口での注文の数量・納期・仕様変更などの行き違いを、はっきりしたテキストの記録として残し、トラブルを未然に防ぐ。</li>
+                <li><strong>担当者が不在のときの引き継ぎ：</strong>担当者が不在でも、共通掲示板の要約を見るだけで、ほかのメンバーがすぐに状況をつかみ、代わりに対応できるようにする。</li>
+            </ul>
+
+            <div class="diagram-wrap">
+                <p class="diagram-title">電話・FAXの内容を、社内のナレッジにする流れ</p>
+                <div class="flow-row">
+                    <div class="flow-box"><h4>通話の音声・FAX</h4><p>IP電話（カイクラなど）・デジタルFAX</p></div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-box purple"><h4>CODATI</h4><p>自動で文字起こしし、要約を作る</p></div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-box"><h4>社内共通掲示板</h4><p>自動で投稿・蓄積。社内全体で参照</p></div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-box gray"><h4>効果</h4><ul><li>「言った・言わない」の防止</li><li>不在時の引き継ぎ</li></ul></div>
+                </div>
+            </div>
+
+            <p class="sub-heading">(6) 音声データの保存期間</p>
+            <ul class="dot-list blue-markers">
+                <li>通話の音声ファイルは、テキストのデータに比べて容量がとても大きいため、期限なしでサーバーに保存し続けるのは、ストレージのコストと運用の面で現実的ではない。<span class="src-voice">（音声データより）</span></li>
+                <li>永井デザインの業務のゴールは「納品完了および請求・入金確認」。山口氏は、検索・過去の照会に必要な期間として、直近半年分程度さかのぼれれば十分との考え。</li>
+                <li>保存期間は半年程度の案。決定ではなく、今後ヒアリングが必要。</li>
+            </ul>
+
+            <div class="box-gray">
+                <p class="box-label">永井デザインからの要望・確認事項</p>
+                <ul class="dot-list" style="margin-bottom:0;">
+                    <li><strong>IP電話の導入と連携：</strong>自社でIP電話（カイクラなど）の導入を検討しており、これをCODATIと連携させたいと考えている。</li>
+                    <li><strong>電話の内容の共有：</strong>「電話で受けた注文や確認内容をAIが自動要約し、共通掲示板に残してくれる機能が欲しい。不在時でも全員が案件の正確な認識を持てるようにしたい」との要望。</li>
+                    <li><strong>保存期間：</strong>「納品と請求の確認がゴールとなるため、音声データ等のアーカイブは過去半年分程度さかのぼれれば十分である」との考え。保存期間は決定ではなく、今後ヒアリングが必要。</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 6 -->
+        <section id="s6" class="section-card">
+            <div class="section-head">
+                <div class="section-bar bar-gray"></div>
+                <h2 class="section-title">6. 助成金の活用計画</h2>
+            </div>
+
+            <p class="sub-heading">(1) 活用する助成金 <span class="src-voice">（音声データより）</span></p>
+            <ul class="dot-list gray-markers">
+                <li>東京都の「デジタルツール導入支援事業」（補助率1/2、助成金の上限額150万円、最大300万円までの事業費が対象）。</li>
+            </ul>
+
+            <p class="sub-heading">(2) 対象になる費用と、補助額の例</p>
+            <ul class="dot-list gray-markers">
+                <li>補助の対象は、導入時の「初期費用（イニシャルコスト）のみ」。月額費用（ランニングコスト）は対象外。</li>
+                <li>初期費用が220万円の場合、1/2にあたる「110万円」が助成金として交付される。</li>
+                <li>交付は後払い（精算払い）。いったん自社で全額を支払い、事業が完了したあとに入金される。</li>
+            </ul>
+
+            <div class="diagram-wrap">
+                <p class="diagram-title">補助額の例（初期費用220万円の場合）</p>
+                <div class="compare-wrap">
+                    <div class="compare-box low"><div class="compare-label">初期費用</div><div class="compare-value">220万円</div></div>
+                    <div class="compare-arrow">＝</div>
+                    <div class="compare-box mid"><div class="compare-label">助成金（1/2）</div><div class="compare-value">110万円</div></div>
+                    <div class="compare-arrow">＋</div>
+                    <div class="compare-box low"><div class="compare-label">自己負担（私の計算）</div><div class="compare-value">110万円</div></div>
+                </div>
+                <p class="note">申請のサポート費用（固定20万円）は、これとは別にかかる。月額費用は、助成金の対象外。</p>
+                <div class="flow-row" style="margin-top:1rem;">
+                    <div class="flow-box gray"><h4>全額を自社で支払う</h4><p>いったん全額を支払う</p></div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-box gray"><h4>事業の完了</h4></div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-box gray"><h4>助成金の交付</h4><p>後払い（精算払い）</p></div>
+                </div>
+            </div>
+
+            <p class="sub-heading">(3) 申請のサポート費用と範囲</p>
+            <ul class="dot-list gray-markers">
+                <li>申請のサポート費用は、「固定20万円」。</li>
+                <li>申請書の作成だけでなく、採択後「2年間の追跡調査・中間報告（年1〜2回）」のフォローまで、まとめて含まれる。<span class="src-voice">（音声データより）</span></li>
+                <li>万が一「不採択となった場合でも、サポート費用20万円は発生・請求対象」となる（成功報酬型ではない）。</li>
+            </ul>
+
+            <p class="sub-heading">(4) 不採択のリスクと、事業計画書</p>
+            <ul class="dot-list gray-markers">
+                <li>採択率は約7割（100%ではない）。東京都は事業者が多く、激戦で、競争率の影響を受ける。</li>
+                <li>具体的な数字・数値を開示する必要がある。審査を通すため、「残業代削減」や「将来的な売上・利益10%増」などの定量的な目標を盛り込んだ事業計画書を、TOKIWAGI側で作文・作成する。</li>
+            </ul>
+
+            <p class="sub-heading">(5) グループ会社・代表者についての確認</p>
+            <ul class="dot-list gray-markers">
+                <li>山口氏から、「グループの本部（岡山）で数億円のシステム改修を行っているが、影響はあるか。本部側で他の補助金を使っている可能性もある。代表者（松澤社長）が同じだが大丈夫か」と、懸念が示された。</li>
+                <li>回答：有限会社永井デザイン企画として、独立した法人格・事業での申請であるため、100%資本関係や代表者名（松澤社長）が同じであっても、申請できる（問題なし）。<span class="src-voice">（音声データより）</span></li>
+            </ul>
+
+            <p class="sub-heading">(6) 申請のスケジュール <span class="src-voice">（音声データより）</span></p>
+            <ul class="dot-list gray-markers">
+                <li>次回の申請の締め切りは、1月28日（木）。</li>
+                <li>年末年始をはさむため、準備期間は約1ヶ月になる。年内（12月末頃）までに、導入・申請の意思決定をする必要がある。</li>
+            </ul>
+
+            <div class="box-gray">
+                <p class="box-label">永井デザインからの要望・確認事項</p>
+                <ul class="dot-list" style="margin-bottom:0;">
+                    <li><strong>初期費用の負担の軽減：</strong>助成金（上限150万円／補助率1/2）を活用して、導入の初期費用の負担を抑えたいと考えている。</li>
+                    <li><strong>不採択のリスク：</strong>「不採択になる可能性はあるか？不採択でも20万円かかるか？」と質問した。採択率が約7割であることと、不採択でも20万円が発生するリスクについて説明を受け、理解・承諾した。</li>
+                    <li><strong>グループ会社・代表者についての懸念：</strong>（5）の質問。別の法人・事業であれば申請できるとの回答を受け、懸念は解消した。</li>
+                </ul>
+            </div>
+            <div class="box-green">
+                <p class="box-label">合意したこと</p>
+                <p style="margin:0; color:#374151;">年内（12月末頃）までに、導入および助成金の申請を進めるかどうかの社内決裁・方向性の決定を行うことで合意した。</p>
+            </div>
+
+            <div class="box-red">
+                <p class="box-label">要確認：資料の記録の違い</p>
+                <ul class="dot-list" style="margin-bottom:0;">
+                    <li><strong>助成金の受給歴：</strong>音声データの本文は「過去に同助成金の活用実績がないことも確認完了」、同じ資料の要望の欄は「社内で既存助成金の受給歴がないことを確認完了」と記録している。それぞれの記載のまま載せている。</li>
+                    <li><strong>2年間のフォローの担当：</strong>音声データは、2年間の追跡調査・中間報告のフォローは申請のサポート費用（20万円）に含まれる、と記録している。メモは「２年間 事務局が対応」と記載している。</li>
+                </ul>
+            </div>
+
+            <div class="diff-card">
+                <p class="diff-title">会議の内容と料金表との違い：初期費用</p>
+                <table>
+                    <thead><tr><th>項目</th><th>会議の内容</th><th>料金表</th></tr></thead>
+                    <tbody>
+                        <tr><td>初期費用</td><td>助成金の例として「初期費用が220万円となった場合」（「例えば」としての説明）</td><td>STARTの初期導入費は200万円（税別）</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 7 -->
+        <section id="s7" class="section-card">
+            <div class="section-head">
+                <div class="section-bar bar-purple"></div>
+                <h2 class="section-title purple">7. 次回アクションと年内スケジュール</h2>
+            </div>
+
+            <div class="diagram-wrap">
+                <p class="diagram-title">今後の日程（資料にある範囲）</p>
+                <div class="tl">
+                    <div class="tl-item red"><div class="tl-date">12月末まで（年内）</div><div class="tl-text">永井デザイン（山口氏・松澤社長）：CODATIの導入と助成金の活用をするかの、最終の社内決裁・意思決定</div></div>
+                    <div class="tl-item"><div class="tl-date">12月末〜1月初旬</div><div class="tl-text">TOKIWAGI（高田）／永井デザイン：助成金の申請に必要な提出書類の案内、必要な資料（履歴事項全部証明書など）の準備・確認のミーティング</div></div>
+                    <div class="tl-item red"><div class="tl-date">1月28日（木）まで</div><div class="tl-text">TOKIWAGI（高田）：東京都「デジタルツール導入支援事業」への助成金の申請書類の提出</div></div>
+                    <div class="tl-item"><div class="tl-date">2月〜3月</div><div class="tl-text">TOKIWAGI／永井デザイン：助成金の審査結果の受領、PoC（試作）の2ヶ月の構築・エクセルの自動入力の実証の開始</div></div>
+                </div>
+            </div>
+
+            <p class="sub-heading">次回アクションの表 <span class="src-voice">（音声データより）</span></p>
+            <div style="overflow-x:auto;">
+                <table class="data-table">
+                    <thead><tr><th>時期・期限</th><th>担当・主体</th><th>実施内容・決定事項</th></tr></thead>
+                    <tbody>
+                        <tr><td class="nw">12月末まで（年内）</td><td>永井デザイン（山口氏・松澤社長）</td><td>CODATIの導入と助成金の活用をするかの、最終の社内決裁・意思決定</td></tr>
+                        <tr><td class="nw">12月末〜1月初旬</td><td>TOKIWAGI（高田）／永井デザイン</td><td>助成金の申請に必要な提出書類の案内・必要な資料（履歴事項全部証明書など）の準備・確認のミーティングの実施</td></tr>
+                        <tr><td class="nw">1月28日（木）まで</td><td>TOKIWAGI（高田）</td><td>東京都「デジタルツール導入支援事業」への助成金の申請書類の提出</td></tr>
+                        <tr><td class="nw">2月〜3月</td><td>TOKIWAGI／永井デザイン</td><td>助成金の審査結果の受領、PoC（試作）の2ヶ月の構築・エクセルの自動入力の実証の開始</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="sub-heading">今後のヒアリング・決めること</p>
+            <div style="overflow-x:auto;">
+                <table class="data-table">
+                    <thead><tr><th>案件</th><th>タスク内容</th><th>担当</th><th>期限</th></tr></thead>
+                    <tbody>
+                        <tr><td class="nw">IP電話・FAX</td><td>中身の仕様を見てから、再度ヒアリングする</td><td class="nw">要確認</td><td class="nw">要確認</td></tr>
+                        <tr><td class="nw">音声データ</td><td>保存期間（半年程度の案）をヒアリングして決める</td><td class="nw">要確認</td><td class="nw">要確認</td></tr>
+                        <tr><td class="nw">エクセル連携</td><td>入口のデータの受け渡しのルール・仕様（エクセル連携とメール連携）を決める。決まったあと、約2ヶ月でPoCを作る</td><td class="nw">要確認</td><td class="nw">要確認</td></tr>
+                        <tr><td class="nw">専用連携PC</td><td>社内に連携用の専用PC 1台を確保・セットアップする</td><td class="nw">永井デザイン</td><td class="nw">要確認</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 参考情報 -->
+        <section id="ref" class="ref-card">
+            <p class="ref-title">参考情報：永井デザインのグループについて</p>
+            <p class="section-intro" style="font-size:0.85rem;">グループ会社のページ（<a href="https://pop-hd.co.jp/groupcompany/">https://pop-hd.co.jp/groupcompany/</a>）に載っている、会社名とURLです。</p>
+            <p class="sub-heading" style="margin-top:0.5rem;">持株会社</p>
+            <ul class="dot-list gray-markers">
+                <li><strong>P・O・Pホールディングス株式会社：</strong><a href="https://pop-hd.co.jp/">https://pop-hd.co.jp/</a><br>〒702-8024 岡山県岡山市南区浦安南町220-1　TEL 086-261-2100</li>
+            </ul>
+            <p class="sub-heading">グループ会社</p>
+            <ul class="dot-list gray-markers">
+                <li><strong>P・O・Pプロダクツ株式会社：</strong><a href="https://ppro.co.jp/">https://ppro.co.jp/</a></li>
+                <li><strong>P・O・Pカンパニー株式会社：</strong><a href="https://www.noboriya-kobo.co.jp/">https://www.noboriya-kobo.co.jp/</a></li>
+                <li><strong>P・O・Pファクトリー株式会社：</strong><a href="https://pop-fac.co.jp/">https://pop-fac.co.jp/</a></li>
+                <li><strong>ジャパンソーイングネットワーク株式会社：</strong><a href="https://j-s-n.jp/">https://j-s-n.jp/</a></li>
+                <li><strong>P・O・Pサポート株式会社：</strong><a href="https://pop-hd.co.jp/support/">https://pop-hd.co.jp/support/</a></li>
+                <li><strong>P・O・Pトレーディング株式会社：</strong><a href="https://pop-trading.co.jp/">https://pop-trading.co.jp/</a></li>
+                <li><strong>株式会社コスモ：</strong><a href="https://noren-cosmos.com/">https://noren-cosmos.com/</a></li>
+            </ul>
+        </section>
+
+        <footer class="page-footer">
+            <p>&copy; 2026 TKW Project Team. All Rights Reserved.</p>
+        </footer>
+    </div>
+</div>
+<script>
+    const links = document.querySelectorAll('.sidebar-link');
+    const sections = document.querySelectorAll('section[id]');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const id = entry.target.getAttribute('id');
+                links.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === '#' + id) link.classList.add('active');
+                });
+            }
+        });
+    }, { threshold: 0.2 });
+    sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
