@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>CODATI会議：FISH&amp;CO 社内（2026年12月16日）</title>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic', 'Meiryo', sans-serif; background-color: #ffffff; color: #1f2937; line-height: 1.8; font-size: 16.5px; }
+        .layout { display: flex; min-height: 100vh; }
+        .sidebar { width: 280px; flex-shrink: 0; position: sticky; top: 0; height: 100vh; overflow-y: auto; background-color: #f9fafb; border-right: 1px solid #e5e7eb; display: flex; flex-direction: column; padding: 2rem 0 3rem 0; }
+        .back-btn { display: inline-block; padding: 0.2rem 0.75rem; border: 1.5px solid #7c3aed; border-radius: 9999px; background: #f5f3ff; color: #6d28d9; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; text-decoration: none; }
+        .back-btn:hover { background: #7c3aed; color: #ffffff; }
+        .sidebar-label { font-size: 0.7rem; font-weight: 700; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.08em; padding: 0 1.5rem; margin-bottom: 1rem; }
+        .sidebar-links { display: flex; flex-direction: column; }
+        .sidebar-link { display: block; padding: 0.42rem 1.5rem; font-size: 0.78rem; color: #6b7280; text-decoration: none; border-radius: 0.5rem; margin: 0.1rem 0.5rem; transition: background 0.18s, color 0.18s; }
+        .sidebar-link:hover { background-color: #e5e7eb; color: #111827; }
+        .sidebar-link.active { background-color: #f5f3ff; color: #6d28d9; font-weight: 700; }
+        .sidebar-sublink { display: block; padding: 0.3rem 1.5rem 0.3rem 2.6rem; font-size: 0.72rem; color: #6b7280; text-decoration: none; border-radius: 0.5rem; margin: 0.05rem 0.5rem; transition: background 0.18s, color 0.18s; }
+        .sidebar-sublink:hover { background-color: #f5f3ff; color: #6d28d9; }
+        .sidebar-card { margin: 1.5rem 1rem 0 1rem; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 1.25rem; font-size: 0.75rem; color: #6b7280; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+        .sidebar-card-title { font-weight: 700; color: #1f2937; font-size: 0.85rem; margin-bottom: 0.6rem; }
+        .sidebar-card-row { display: flex; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.35rem; }
+        .sidebar-card-row span:first-child { flex-shrink: 0; }
+        .sidebar-card-row span:last-child { font-weight: 700; color: #1f2937; text-align: right; }
+        .sidebar-card-stack { margin-bottom: 0.35rem; }
+        .sidebar-card-stack .v { display: block; font-weight: 700; color: #1f2937; line-height: 1.6; margin-top: 0.15rem; }
+        .main { flex: 1; padding: 0 4rem 4rem 4rem; background: #ffffff; min-width: 0; }
+        .page-header { padding: 3.5rem 0 2.5rem 0; margin-bottom: 2.5rem; border-bottom: 1px solid #e5e7eb; }
+        .badge { display: inline-block; padding: 0.2rem 0.75rem; border-radius: 9999px; font-size: 0.78rem; font-weight: 600; background: #f5f3ff; color: #6d28d9; margin-bottom: 1rem; letter-spacing: 0.04em; }
+        .page-title { font-size: 2.2rem; font-weight: 800; color: #111827; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 0.75rem; }
+        .page-subtitle { color: #6b7280; font-size: 1rem; font-weight: 500; }
+        .legend { font-size: 0.78rem; color: #6b7280; margin-bottom: 2rem; line-height: 1.8; }
+        .section-card { background: #ffffff; border-radius: 1rem; border: 1px solid #e5e7eb; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); margin-bottom: 2rem; padding: 2.5rem; scroll-margin-top: 1rem; }
+        .section-head { display: flex; align-items: center; margin-bottom: 1.75rem; }
+        .section-bar { width: 6px; height: 2rem; border-radius: 9999px; margin-right: 1rem; flex-shrink: 0; }
+        .bar-blue { background: #2563eb; }
+        .bar-gray { background: #6b7280; }
+        .bar-purple { background: #7c3aed; }
+        .section-title { font-size: 1.35rem; font-weight: 700; color: #111827; }
+        .section-title.blue { color: #1d4ed8; }
+        .section-title.purple { color: #6d28d9; }
+        .section-intro { color: #6b7280; margin-bottom: 1.5rem; line-height: 1.8; }
+        .sub-heading { font-size: 1rem; font-weight: 700; color: #1f2937; margin: 1.75rem 0 0.75rem 0; scroll-margin-top: 1rem; }
+        ul.dot-list { list-style: disc; padding-left: 1.5rem; color: #4b5563; }
+        ul.dot-list li { margin-bottom: 0.6rem; line-height: 1.75; }
+        ul.dot-list li::marker { color: #7c3aed; }
+        ul.dot-list.blue-markers li::marker { color: #2563eb; }
+        ul.dot-list.gray-markers li::marker { color: #6b7280; }
+        ul.dot-list li strong { color: #111827; }
+        .box-green { border-left: 4px solid #10b981; background: #f0fdf4; padding: 1rem 1.25rem; margin: 1.25rem 0; border-radius: 0 0.5rem 0.5rem 0; }
+        .box-green .box-label { font-size: 0.8rem; font-weight: 700; color: #065f46; margin-bottom: 0.5rem; }
+        .box-red { border-left: 4px solid #ef4444; background: #fef2f2; padding: 1rem 1.25rem; margin: 1.25rem 0; border-radius: 0 0.5rem 0.5rem 0; }
+        .box-red .box-label { font-size: 0.8rem; font-weight: 700; color: #991b1b; margin-bottom: 0.5rem; }
+        .box-gray { border-left: 4px solid #9ca3af; background: #f9fafb; padding: 1rem 1.25rem; margin: 1.25rem 0; border-radius: 0 0.5rem 0.5rem 0; }
+        .box-gray .box-label { font-size: 0.8rem; font-weight: 700; color: #374151; margin-bottom: 0.5rem; }
+        .box-red ul.dot-list li::marker { color: #ef4444; }
+        .box-gray ul.dot-list li::marker { color: #6b7280; }
+        .diff-card { border: 1.5px solid #ef4444; background: #ffffff; border-radius: 0.75rem; padding: 1.1rem 1.25rem; margin: 1.75rem 0 0 0; }
+        .diff-card .diff-title { font-size: 0.86rem; font-weight: 700; color: #991b1b; margin-bottom: 0.8rem; }
+        .diff-card table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+        .diff-card th { text-align: left; background: #fef2f2; color: #991b1b; padding: 0.5rem 0.75rem; font-size: 0.74rem; border-bottom: 1px solid #fecaca; }
+        .diff-card td { padding: 0.55rem 0.75rem; border-bottom: 1px solid #fde2e2; color: #374151; vertical-align: top; line-height: 1.65; }
+        .diff-card tr:last-child td { border-bottom: none; }
+        .diff-card td:first-child { font-weight: 700; color: #111827; white-space: nowrap; }
+        .data-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; margin: 1rem 0; }
+        .data-table thead th { background: #f9fafb; padding: 0.55rem 0.9rem; text-align: left; font-weight: 700; color: #374151; border-bottom: 2px solid #e5e7eb; font-size: 0.73rem; letter-spacing: 0.03em; }
+        .data-table .nw { white-space: nowrap; }
+        .data-table tbody td { padding: 0.55rem 0.9rem; border-bottom: 1px solid #f3f4f6; color: #4b5563; vertical-align: top; }
+        .note { font-size: 0.8rem; color: #6b7280; background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 0.5rem; padding: 0.6rem 1rem; margin-top: 0.5rem; }
+        .diagram-wrap { margin: 1.5rem 0; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 1.1rem; overflow-x: auto; }
+        .diagram-title { font-size: 0.85rem; font-weight: 700; color: #374151; margin-bottom: 0.9rem; }
+        .flow-row { display: flex; align-items: stretch; gap: 0.5rem; flex-wrap: wrap; }
+        .flow-box { flex: 1 1 140px; border: 1.5px solid #2563eb; background: #eff6ff; border-radius: 0.6rem; padding: 0.7rem 0.85rem; }
+        .flow-box.red { border-color: #ef4444; background: #fef2f2; }
+        .flow-box.green { border-color: #059669; background: #f0fdf4; }
+        .flow-box.gray { border-color: #9ca3af; background: #f9fafb; }
+        .flow-box.purple { border-color: #7c3aed; background: #faf5ff; }
+        .flow-box.dashed { border-style: dashed; }
+        .flow-box h4 { font-size: 0.83rem; font-weight: 700; margin-bottom: 0.3rem; color: #1f2937; }
+        .flow-box p { font-size: 0.74rem; color: #4b5563; line-height: 1.5; margin: 0; }
+        .flow-box ul { font-size: 0.74rem; color: #4b5563; line-height: 1.55; padding-left: 1.1rem; margin: 0; }
+        .flow-arrow { display: flex; align-items: center; justify-content: center; color: #9ca3af; font-size: 1.15rem; flex: 0 0 auto; padding: 0 0.15rem; }
+        .flow-plus { display: flex; align-items: center; justify-content: center; color: #6b7280; font-size: 1.1rem; font-weight: 700; flex: 0 0 auto; padding: 0 0.15rem; }
+        .flow-src { font-size: 0.68rem; font-weight: 700; color: #6d28d9; margin-bottom: 0.25rem; }
+        .compare-wrap { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin: 1rem 0; }
+        .compare-box { flex: 1 1 150px; border-radius: 0.6rem; padding: 0.9rem 1rem; text-align: center; }
+        .compare-box.low { border: 1.5px solid #9ca3af; background: #f9fafb; }
+        .compare-box.mid { border: 1.5px solid #2563eb; background: #eff6ff; }
+        .compare-box.red { border: 1.5px solid #ef4444; background: #fef2f2; }
+        .compare-box .compare-label { font-size: 0.72rem; color: #6b7280; margin-bottom: 0.4rem; }
+        .compare-box .compare-value { font-size: 1.15rem; font-weight: 800; color: #111827; }
+        .compare-arrow { font-size: 1.3rem; color: #9ca3af; flex: 0 0 auto; }
+        .cmp-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+        .cmp-col { border-radius: 0.6rem; padding: 0.9rem 1rem; }
+        .cmp-col.gray { border: 1.5px solid #9ca3af; background: #f9fafb; }
+        .cmp-col.blue { border: 1.5px solid #2563eb; background: #eff6ff; }
+        .cmp-col.red { border: 1.5px solid #ef4444; background: #fef2f2; }
+        .cmp-col.green { border: 1.5px solid #059669; background: #f0fdf4; }
+        .cmp-col h4 { font-size: 0.85rem; font-weight: 700; color: #1f2937; margin-bottom: 0.4rem; }
+        .cmp-col ul { font-size: 0.78rem; color: #4b5563; line-height: 1.6; padding-left: 1.1rem; }
+        .bar-row { display: flex; align-items: center; gap: 0.75rem; margin: 0.5rem 0; }
+        .bar-label { flex: 0 0 190px; font-size: 0.78rem; color: #374151; }
+        .bar-track { flex: 1; background: #f3f4f6; border-radius: 0.4rem; height: 1.6rem; }
+        .bar-fill { height: 100%; border-radius: 0.4rem; background: #2563eb; }
+        .bar-val { flex: 0 0 170px; font-size: 0.78rem; font-weight: 700; color: #111827; }
+        .tl { border-left: 3px solid #d1d5db; margin: 1rem 0 1rem 0.5rem; padding-left: 1.4rem; }
+        .tl-item { position: relative; margin-bottom: 0.95rem; }
+        .tl-item::before { content: ""; position: absolute; left: -1.95rem; top: 0.5rem; width: 0.75rem; height: 0.75rem; border-radius: 50%; background: #7c3aed; }
+        .tl-item.red::before { background: #ef4444; }
+        .tl-date { font-weight: 700; font-size: 0.86rem; color: #111827; }
+        .tl-text { font-size: 0.8rem; color: #4b5563; line-height: 1.6; }
+        .src-voice { font-size: 0.74rem; color: #6b7280; font-weight: 600; margin-left: 0.3rem; white-space: nowrap; }
+        .jump-link { display: inline-block; font-size: 0.74rem; font-weight: 700; color: #6d28d9; background: #f5f3ff; border: 1px solid #c4b5fd; border-radius: 9999px; padding: 0.12rem 0.7rem; text-decoration: none; margin-left: 0.4rem; white-space: nowrap; }
+        .jump-link:hover { background: #7c3aed; color: #ffffff; }
+        .name-note { font-size: 0.8rem; color: #4b5563; background: #f9fafb; border: 1px dashed #c4b5fd; border-radius: 0.5rem; padding: 0.55rem 1rem; margin: -0.2rem 0 0.9rem 1.5rem; }
+        .ref-card { background: #ffffff; border-radius: 1rem; border: 1px dashed #9ca3af; margin: 3rem 0 2rem 0; padding: 2rem 2.5rem; scroll-margin-top: 1rem; }
+        .ref-card .ref-title { font-size: 1.1rem; font-weight: 700; color: #374151; margin-bottom: 0.4rem; }
+        .ref-card a { color: #6d28d9; word-break: break-all; }
+        .page-footer { margin-top: 4rem; padding: 2.5rem 0; border-top: 1px solid #e5e7eb; text-align: center; font-size: 0.75rem; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.1em; }
+        @media (max-width: 720px) {
+            .flow-row { flex-direction: column; }
+            .flow-arrow, .flow-plus { transform: rotate(90deg); padding: 0.2rem 0; }
+            .compare-wrap { flex-direction: column; }
+            .compare-arrow { transform: rotate(90deg); }
+            .cmp-2 { grid-template-columns: 1fr; }
+            .bar-row { flex-wrap: wrap; }
+            .bar-label, .bar-val { flex: 1 1 100%; }
+            .diff-card td:first-child { white-space: normal; }
+        }
+        @media (max-width: 768px) {
+            .layout { flex-direction: column; }
+            .sidebar { width: 100%; height: auto; position: relative; border-right: none; border-bottom: 1px solid #e5e7eb; padding: 1.25rem 0 1rem 0; }
+            .sidebar-card { display: none; }
+            .main { padding: 0 1.25rem 3rem 1.25rem; }
+            .page-header { padding: 2rem 0 1.5rem 0; }
+            .page-title { font-size: 1.5rem; }
+            .section-card, .ref-card { padding: 1.5rem; }
+            .sidebar-links { flex-direction: row; flex-wrap: wrap; padding: 0 0.75rem; gap: 0.25rem; }
+            .sidebar-link, .sidebar-sublink { margin: 0; padding: 0.3rem 0.7rem; font-size: 0.7rem; }
+            .sidebar-label { padding: 0 1rem; }
+            .name-note { margin-left: 0; }
+        }
+    </style>
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar">
+        <div style="margin:0 0 1.2rem 1rem;"><a href="../" class="back-btn">戻る</a></div>
+        <p class="sidebar-label">INDEX / 目次</p>
+        <div class="sidebar-links">
+            <a href="#s1" class="sidebar-link">1. 業務背景と体制</a>
+            <a href="#s2" class="sidebar-link">2. ダッシュボードとCSV取り込み</a>
+            <a href="#s3" class="sidebar-link">3. ステータス自動振り分け・補完入力・アラート</a>
+            <a href="#s4" class="sidebar-link">4. 編集モードと修正履歴ログ</a>
+            <a href="#s5" class="sidebar-link">5. 在庫確認と自動照合構想</a>
+            <a href="#s6" class="sidebar-link">6. 承認フローとメール誤送信防止</a>
+            <a href="#s7" class="sidebar-link">7. 外部連携・PC・RPA・費用方針</a>
+            <a href="#gemini" class="sidebar-link">ジェミニ回答：ヒアリングのチェックリストと追加提案</a>
+        </div>
+        <div class="sidebar-card">
+            <p class="sidebar-card-title">会議情報</p>
+            <div class="sidebar-card-stack"><span>会議名:</span><span class="v">CODATI会議：FISH&amp;CO（社内）</span></div>
+            <div class="sidebar-card-stack"><span>日時:</span><span class="v">2026年12月16日（水）14:00〜</span></div>
+            <div class="sidebar-card-row"><span>形式:</span><span>社内会議（メンバーのみ）</span></div>
+            <div class="sidebar-card-row"><span>クライアント:</span><span>なし</span></div>
+            <div class="sidebar-card-stack"><span>出席者:</span><span class="v">TOKIWAGI：清・新後・田子</span></div>
+        </div>
+    </aside>
+
+    <div class="main">
+        <header class="page-header">
+            <span class="badge">MEETING MINUTES</span>
+            <h1 class="page-title">CODATI会議：FISH&amp;CO 社内（2026年12月16日）</h1>
+            <p class="page-subtitle">依頼CSVの取り込みとステータス自動振り分け / 編集モードと修正履歴ログ / 在庫CSVの一括自動照合構想 / 承認フローとメール誤送信防止 / 外部連携の費用方針　詳細記録</p>
+        </header>
+
+        <p class="legend">資料は、打ち合わせの音声データのみです。報告書・メモはありません。そのため、出典の注記は付けていません。音声データの明らかな誤り（社名・誤字）は訂正して載せています。赤い箱は、資料の中の記載の食い違いです。「ジェミニ回答」の項目は、資料の後半にあるヒアリングのチェックリストと追加提案を、資料の記載のまま載せています。</p>
+
+        <!-- 1 -->
+        <section id="s1" class="section-card">
+            <div class="section-head">
+                <div class="section-bar bar-gray"></div>
+                <h2 class="section-title">1. 業務背景と体制</h2>
+            </div>
+            <p class="section-intro">システム要件および業務フローの設計を進めるにあたり、対象組織の役割、委託契約の範囲、および現場の運用体制を正確に把握することが不可欠である。</p>
+
+            <p class="sub-heading">(1) 組織構造と事業の位置付け</p>
+            <ul class="dot-list gray-markers">
+                <li>セリュックス（FISH&amp;COの親会社）は、物流コンサルティングおよびマネジメントを展開する企業である。</li>
+                <li>FISH&amp;COのクライアントは、レッドロブスター、あさくま、スシロー。</li>
+                <li>FISH&amp;COは、物流のバックオフィスを請け負っている位置づけ。</li>
+            </ul>
+
+            <p class="sub-heading">(2) 業務受託の範囲と実態</p>
+            <ul class="dot-list gray-markers">
+                <li>本システムで対象とする業務は、寿司関連事業（スシローなどを支援する物流拠点のバックオフィス業務）である。</li>
+                <li>FISH&amp;COは、フロント（直接顧客対応や現物商品の直接操作）には立たず、物流拠点のバックオフィスとして次の業務を中心に代行している。
+                    <ul class="dot-list gray-markers" style="margin-top:0.5rem;">
+                        <li>出荷指示データの作成および送信</li>
+                        <li>欠品発生時におけるメーカー向け手配メール送信</li>
+                        <li>サンプル商品の手配業務</li>
+                    </ul>
+                </li>
+            </ul>
+
+            <div class="diagram-wrap">
+                <p class="diagram-title">受託の範囲（寿司関連業務）</p>
+                <div class="cmp-2">
+                    <div class="cmp-col gray">
+                        <h4>フロントには立たない</h4>
+                        <ul><li>直接顧客対応</li><li>現物商品の直接操作</li></ul>
+                    </div>
+                    <div class="cmp-col blue">
+                        <h4>物流拠点のバックオフィスとして代行</h4>
+                        <ul><li>出荷指示データの作成および送信</li><li>欠品発生時におけるメーカー向け手配メール送信</li><li>サンプル商品の手配業務</li></ul>
+                    </div>
+                </div>
+            </div>
+
+            <p class="sub-heading">(3) 本線在庫管理との相違</p>
+            <ul class="dot-list gray-markers">
+                <li>あさくま事業では本線のリアルタイム在庫管理を実施しているのに対し、寿司関連業務ではサンプル手配および出荷指示のバックオフィス代行が主体であり、システム上で本線のリアルタイム在庫追跡は直接行っていない。</li>
+            </ul>
+
+            <p class="sub-heading">(4) 作業体制および現場課題</p>
+            <ul class="dot-list gray-markers">
+                <li>現行の業務は、社員1〜2名およびパート2名からなる計4名体制で運用されている。</li>
+                <li>現場では月間数千件におよぶ大量のメール送受信および手動でのコピー＆ペースト作業が発生しており、担当者の過重負荷とそれに伴うヒューマンエラーのリスクが深刻な課題となっている。</li>
+            </ul>
+
+            <div class="diagram-wrap">
+                <p class="diagram-title">現行の作業体制（資料の記載のまま）</p>
+                <div class="compare-wrap">
+                    <div class="compare-box low"><div class="compare-label">社員</div><div class="compare-value">1〜2名</div></div>
+                    <div class="compare-arrow">＋</div>
+                    <div class="compare-box low"><div class="compare-label">パート</div><div class="compare-value">2名</div></div>
+                    <div class="compare-arrow">＝</div>
+                    <div class="compare-box red"><div class="compare-label">資料の記載</div><div class="compare-value">計4名体制</div></div>
+                </div>
+            </div>
+
+            <div class="box-red">
+                <p class="box-label">要確認：資料の記載の食い違い</p>
+                <ul class="dot-list" style="margin-bottom:0;">
+                    <li><strong>体制の人数：</strong>資料は「社員1〜2名およびパート2名からなる計4名体制」と記録している。社員が1名なら3名、2名なら4名になり、「計4名」と合うのは社員2名の場合だけ（私の計算）。資料の記載のまま載せている。</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 2 -->
+        <section id="s2" class="section-card">
+            <div class="section-head">
+                <div class="section-bar bar-blue"></div>
+                <h2 class="section-title blue">2. ダッシュボードとCSV取り込み</h2>
+            </div>
+            <p class="section-intro">業務のスタート地点となるダッシュボード画面は、全担当者が業務の進行状態を即座に視認・把握できるように設計されている。画面レイアウトおよびデータインポート時のエラーハンドリング仕様は、次のとおり。</p>
+
+            <p class="sub-heading">(1) 画面構成および初期表示</p>
+            <ul class="dot-list blue-markers">
+                <li>システム起動直後に表示されるダッシュボードは、各種ステータスごとの件数が一目で確認できる集計インターフェースとなっている。</li>
+                <li>初期状態ではすべての数値がゼロで表示され、依頼データを取り込むことで各ステータス領域に数値が反映される仕組みである。</li>
+            </ul>
+
+            <p class="sub-heading">(2) CSV取り込みとエラー判別ロジック</p>
+            <ul class="dot-list blue-markers">
+                <li>業務の開始は、顧客または依頼元（飯田氏等）から送付される依頼CSVファイル（出荷依頼シート等）を取り込む操作によって行われる。</li>
+                <li>取り込み実行時、システムは自動的にデータを検証し、次の項目に分類して画面上に結果を表示する。
+                    <ul class="dot-list blue-markers" style="margin-top:0.5rem;">
+                        <li><strong>新規対象件数：</strong>正常に取り込まれた新規依頼データの件数（デモデータ検証では15件中新規15件、対象2件として処理）。</li>
+                        <li><strong>エラー件数：</strong>フォーマット不備やデータ欠落がある件数（デモデータ検証では3件検出）。</li>
+                        <li><strong>重複件数：</strong>過去データと同一であると判定された件数（デモデータ検証では1件検出）。</li>
+                        <li><strong>行空き・フォーマットエラー理由：</strong>「CSVが行空きのため読み込み不可」といった具体的なエラー事由を通知する。</li>
+                    </ul>
+                </li>
+                <li>デモデータによる検証では、新規15件のファイルに対し「対象2件・エラー3件・重複1件」といった振り分けが即座にカウント表示された。</li>
+            </ul>
+
+            <div class="diagram-wrap">
+                <p class="diagram-title">取り込み結果のカウント表示（デモデータ検証）</p>
+                <div class="flow-row">
+                    <div class="flow-box gray"><h4>依頼CSVを取り込む</h4><p>新規15件</p></div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-box"><h4>対象</h4><p>2件</p></div>
+                    <div class="flow-box red"><h4>エラー</h4><p>3件（例：「CSVが行空きのため読み込み不可」）</p></div>
+                    <div class="flow-box gray"><h4>重複</h4><p>1件</p></div>
+                </div>
+            </div>
+
+            <p class="sub-heading">(3) エラー表示のUI制御方針</p>
+            <ul class="dot-list blue-markers">
+                <li>議論の過程で、取り込み不可となったエラー行から個別の詳細ファイルへ画面遷移させる案が検討された。しかし、担当者がダッシュボード上で全体状況を相対的に視覚把握できれば実務上十分であり、画面遷移を挟むことは画面移動の負荷を増やすとの結論に至った。</li>
+                <li>取り込み確定は、画面右下に配置された「読み込み」ボタンを明示的に押下することによって完了する。</li>
+            </ul>
+
+            <div class="box-green">
+                <p class="box-label">合意したこと</p>
+                <p style="margin:0; color:#374151;">詳細画面への遷移は行わず、ダッシュボード上での一覧表示に留める仕様で合意された。</p>
+            </div>
+
+            <div class="box-red">
+                <p class="box-label">要確認：資料の記載の食い違い</p>
+                <ul class="dot-list" style="margin-bottom:0;">
+                    <li><strong>取り込み結果の件数：</strong>資料は、デモデータ検証を「15件中新規15件、対象2件として処理」と記録している。別の箇所では「新規15件のファイルに対し「対象2件・エラー3件・重複1件」」と記録している。15件に対して、対象2件＋エラー3件＋重複1件の合計は6件になる（私の計算）。それぞれの記載のまま載せている。</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 3 -->
+        <section id="s3" class="section-card">
+            <div class="section-head">
+                <div class="section-bar bar-blue"></div>
+                <h2 class="section-title blue">3. ステータス自動振り分け・補完入力・アラート</h2>
+            </div>
+            <p class="section-intro">依頼CSVデータの確定読み込み完了後、システムは各案件を適切な処理ステータスへと自動的に振り分け、担当者による補完入力とエラー検出を制御する。</p>
+
+            <p class="sub-heading">(1) 初期ステータスの分類</p>
+            <ul class="dot-list blue-markers">
+                <li>取り込まれたデータは、まず「手配」および「在庫確認待ち」の初期ステータスに分類される。依頼が入った段階で、在庫の有無を確認して回答する作業と、メーカー等への手配作業を識別する必要があるためである。</li>
+            </ul>
+
+            <p class="sub-heading">(2) 有償・無償区分の補完機能</p>
+            <ul class="dot-list blue-markers">
+                <li>依頼CSVデータ内にも有償・無償の情報は含まれているが、電話連絡等による急な変更依頼や、CSV側のデータ欠落が発生するケースが存在する。</li>
+                <li>そのため、担当者が個別案件の詳細画面において、有償提供・無償提供の区分をシステム上で柔軟に補完・変更できる領域を設ける。</li>
+            </ul>
+
+            <p class="sub-heading">(3) 赤色アラートと必須項目入力チェック</p>
+            <ul class="dot-list blue-markers">
+                <li>請求が発生する案件であるにもかかわらずメーカー名称が空欄である場合や、商品コードが欠落している場合、該当項目に「赤色アラート」が表示される。</li>
+                <li>システム設計上、赤色は担当者が即座に対応すべき緊急注意信号と定義されている。</li>
+                <li>すべての必須項目が埋まらない限り、該当案件を次の業務フロー（承認待ち等）へ進めることができない制御ロジックを実装する。</li>
+            </ul>
+
+            <div class="diagram-wrap">
+                <p class="diagram-title">案件が進むまでの流れ（資料に出てくるステータス）</p>
+                <div class="flow-row">
+                    <div class="flow-box gray"><h4>依頼CSVの取り込み</h4><p>「読み込み」ボタンで確定</p></div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-box"><h4>「手配」「在庫確認待ち」</h4><p>初期ステータスに自動で振り分け</p></div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-box green"><h4>「在庫確認OK」</h4><p>在庫に問題がない場合</p></div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-box"><h4>「承認待ち」</h4><p>在庫確認とデータ補完が完了した案件</p></div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-box green"><h4>「承認済み」</h4><p>実際の出荷指示や手配メールの送信へ</p></div>
+                </div>
+                <p class="note" style="margin-top:0.7rem;">必須項目（メーカー名称・商品コードなど）が埋まっていない案件には赤色アラートが出て、次の業務フロー（承認待ち等）へ進めない。在庫が不足・欠品している場合は、メーカー等へ手配する（第5章）。</p>
+            </div>
+        </section>
+
+        <!-- 4 -->
+        <section id="s4" class="section-card">
+            <div class="section-head">
+                <div class="section-bar bar-blue"></div>
+                <h2 class="section-title blue">4. 編集モードと修正履歴ログ</h2>
+            </div>
+            <p class="section-intro">現行システムにおいて発生していた最大のUI/UX課題は、担当者が入力・修正したデータと元データとの間で表示の不整合が生じる点であった。この問題を解決するため、データ保持方針および画面UIの改修案が策定された。</p>
+
+            <p class="sub-heading">(1) 現行仕様の課題とデータの非同期問題</p>
+            <ul class="dot-list blue-markers">
+                <li>現行の画面構造では、画面左側に「依頼内容（元CSVデータ）」、右側に「担当者補完欄」が配置されている。</li>
+                <li>担当者が右側の補完欄で希望着日等のデータを更新（例：12月19日へ修正）しても、左側の依頼内容欄には元データ（例：11月27日）が表示されたままとなり、画面上で新旧データが非同期となる不整合が発生していた。</li>
+                <li>これにより、誤った日付を参照してインポートや出荷指示を行ってしまう重大なヒューマンエラーのリスクが存在していた。手動でのデータ補完や修正を行える構造であるため、人間系のエラーが発生しやすい状態であった。</li>
+            </ul>
+
+            <div class="diagram-wrap">
+                <p class="diagram-title">現行の画面と、改修後の編集モード（希望着日の例）</p>
+                <div class="cmp-2">
+                    <div class="cmp-col red">
+                        <h4>現行：左右でデータが食い違う</h4>
+                        <ul><li>左「依頼内容（元CSVデータ）」：11月27日のまま</li><li>右「担当者補完欄」：12月19日へ修正</li><li>画面上で新旧データが非同期になる</li></ul>
+                    </div>
+                    <div class="cmp-col blue">
+                        <h4>改修後：編集モードで並列表示</h4>
+                        <ul><li>「編集」ボタンから編集モードに入る</li><li>修正前データ（元CSV値）：11月27日</li><li>修正後データ（補完入力値）：12月19日</li><li>2つを並べて比較できる</li></ul>
+                    </div>
+                </div>
+            </div>
+
+            <p class="sub-heading">(2) データ保持方針と元データの保護</p>
+            <ul class="dot-list blue-markers">
+                <li>顧客から受け取った依頼内容（元CSVデータ）をシステム上で直接上書き更新することは厳禁とし、元データは過去の証明データとして変更不可のまま正として保持する方針が決定された。</li>
+            </ul>
+
+            <div class="box-green">
+                <p class="box-label">合意したこと</p>
+                <p style="margin:0; color:#374151;">元CSVデータは直接上書きせず、依頼の証跡（正のデータ）として変更不可のまま保持する。</p>
+            </div>
+
+            <p class="sub-heading">(3) 編集モードと並列表示UIの改修設計</p>
+            <ul class="dot-list blue-markers">
+                <li>表示不整合を解消するため、画面上に「編集」ボタンを設けた「編集モード」を導入する。修正を行うときは、明示的に編集モードへ入る設計とする。</li>
+                <li>担当者が編集モードからデータ修正を行った場合、画面上には「修正前データ（元CSV値）」と「修正後データ（補完入力値）」が並列（比較）して表示されるUI構造を採用する。</li>
+                <li>これにより、元データを保護しつつ、どの項目がどのように変更されたかを一目で確認できるよう改善する。</li>
+            </ul>
+
+            <p class="sub-heading">(4) 修正履歴ログの保持仕様</p>
+            <ul class="dot-list blue-markers">
+                <li>データを修正した際、システムはログイン中のユーザー情報（操作者名）を自動取得し、下部ログ領域に「誰が、いつ、どの項目を、どのように修正したか」の完全な修正履歴ログを記録・出力する。</li>
+                <li>これにより、追跡可能性を担保する。</li>
+            </ul>
+
+            <p class="sub-heading">(5) 導入による効果</p>
+            <ul class="dot-list blue-markers">
+                <li>手作業による補完・修正が入る場合でも、データの透明性と追跡性（トレーサビリティ）を担保し、現場での確認ミスや誤入力を防止する。</li>
+            </ul>
+        </section>
+
+        <!-- 5 -->
+        <section id="s5" class="section-card">
+            <div class="section-head">
+                <div class="section-bar bar-blue"></div>
+                <h2 class="section-title blue">5. 在庫確認と自動照合構想</h2>
+            </div>
+            <p class="section-intro">物流バックオフィス業務において最も工数を要しているのが、物流センター側の在庫データとの照合作業である。現行の手動照合作業を自動化するためのシステム構想について協議が行われた。</p>
+
+            <p class="sub-heading">(1) 在庫確認業務の位置付け</p>
+            <ul class="dot-list blue-markers">
+                <li>依頼CSVを取り込んだ際、システム上で「手配」および「在庫確認待ち」の初期ステータスに分類される。</li>
+                <li>在庫表を確認し、在庫に問題がなければ「在庫確認OK」へ進め、在庫が不足・欠品している場合はメーカー等へ手配を行う運用となっている。</li>
+            </ul>
+
+            <p class="sub-heading">(2) 現行手動照合の負荷</p>
+            <ul class="dot-list blue-markers">
+                <li>現在は、物流センター側のアクセス（Access）システム上に存在する在庫表に対し、担当者がシステム画面上で商品ID、商品名（例：冷凍エビフライ1kg等）、またはカテゴリキーワードを用いて1件ずつ手動検索をかけ、目視で在庫数を手動突合している。</li>
+                <li>案件数が膨大であるため、1件ずつ検索して在庫数を確認・入力するこの手動突合が、現場の大きなボトルネックとなっている。</li>
+            </ul>
+
+            <p class="sub-heading">(3) 日次・リアルタイム在庫CSV一括連携構想</p>
+            <ul class="dot-list blue-markers">
+                <li>手動突合を撲滅するため、飯田氏側（物流センター側）のアクセスシステムから、日次またはリアルタイムの在庫一覧データをCSV形式で自動吐き出し・提供してもらう仕組みを提案する。</li>
+                <li>システム側で依頼CSVと在庫一覧CSVを読み込み、バックグラウンドで一括照合（マッチング）を行う。</li>
+            </ul>
+
+            <p class="sub-heading">(4) 業務量削減モデル</p>
+            <ul class="dot-list blue-markers">
+                <li>一括自動照合が実現した場合、在庫が存在する案件はシステムが自動的に「在庫確認OK」ステータスへ昇格させる。</li>
+                <li>担当者は、自動照合で「在庫なし」と判定された欠品・手配が必要な少数案件（手配待ち）のみを集中して対応すれば済むようになるため、確認作業工数が劇的に削減される。「在庫確認待ち」を自動通過させ、照合で手配が必要と判定された「欠品案件のみ」の対応に集中できる。</li>
+            </ul>
+
+            <div class="diagram-wrap">
+                <p class="diagram-title">在庫の照合：現行の手動と、CSV一括自動照合の構想</p>
+                <div class="cmp-2">
+                    <div class="cmp-col gray">
+                        <h4>現行：手動で1件ずつ照合</h4>
+                        <ul><li>アクセス（Access）システム上の在庫表を、商品ID・商品名・カテゴリキーワードで1件ずつ手動検索</li><li>目視で在庫数を手動突合</li><li>案件数が膨大で、大きなボトルネック</li></ul>
+                    </div>
+                    <div class="cmp-col blue">
+                        <h4>構想：CSVを読み込んで一括照合</h4>
+                        <ul><li>在庫一覧CSVを、日次またはリアルタイムで自動提供してもらう</li><li>依頼CSVと在庫一覧CSVを、システムがバックグラウンドで一括照合</li></ul>
+                    </div>
+                </div>
+                <div class="flow-row" style="margin-top:1rem;">
+                    <div class="flow-box"><h4>依頼CSV＋在庫一覧CSV</h4><p>システムが一括照合</p></div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-box green"><h4>在庫あり</h4><p>自動で「在庫確認OK」へ</p></div>
+                    <div class="flow-box red"><h4>在庫なし</h4><p>欠品・手配が必要な少数案件（手配待ち）。担当者が対応</p></div>
+                </div>
+            </div>
+
+            <p class="sub-heading">(5) 今後の確認事項</p>
+            <ul class="dot-list blue-markers">
+                <li>飯田氏側で、実際に在庫一覧CSVの吐き出しが可能か、また現行の目視照合手順の詳細について、引き続きヒアリングを行っていく予定。</li>
+            </ul>
+        </section>
+
+        <!-- 6 -->
+        <section id="s6" class="section-card">
+            <div class="section-head">
+                <div class="section-bar bar-blue"></div>
+                <h2 class="section-title blue">6. 承認フローとメール誤送信防止</h2>
+            </div>
+            <p class="section-intro">業務の確実性を高め、過去に発生していたメール誤送信などの事故を未然に防ぐため、二重の安全装置として承認フローと返信フォーム化を組み込む。</p>
+
+            <p class="sub-heading">(1) 承認フローの設置と権限設定</p>
+            <ul class="dot-list blue-markers">
+                <li>在庫確認およびデータ補完が完了した案件は、即座に出荷・手配へ回すのではなく、一度「承認待ち」ステータスへ移行させる。</li>
+                <li>承認者（飯田氏、または2番手担当者）がダッシュボード上で案件一覧および修正内容を確認し、承認ボタンを押下することで初めて「承認済み」となり、次工程へ進行する。</li>
+                <li>承認が完了すると、担当者の画面側で手配実行が可能となり、テンプレート・フォームに基づいた正確な手配メールが送信される仕組みになっている。次工程は、実際の出荷指示や手配メールの送信である。</li>
+            </ul>
+
+            <p class="sub-heading">(2) 一時ストック（滞留）による誤送信防止</p>
+            <ul class="dot-list blue-markers">
+                <li>従来の運用では、各担当者が個人のメールソフトから手動でコピペ返信を行っており、社内向けの連絡文面を誤って顧客にそのまま送信してしまう誤送信事故が発生していた。</li>
+                <li>また、BCCでの追跡や個別メールの確認に追われ、月間数千件のメールが錯綜していた。</li>
+                <li>この危険を防ぐため、在庫確認完了後にそのまま即時送信・発注するのではなく、システム内でデータを一度ストック（滞留）させ、承認者の承認を挟む運用を徹底する。</li>
+            </ul>
+
+            <p class="sub-heading">(3) 返信パターンのフォーム化と遅延日入力</p>
+            <ul class="dot-list blue-markers">
+                <li>メール文章の手動コピペ操作を原則禁止とし、システム画面上で返信パターンを選択できるフォーム機能を実装する。</li>
+                <li>顧客の希望納期より到着が遅れるケースに対応するため、フォーム内に「到着遅延日」を入力・選択できる専用フィールドを設け、正確な納期情報が自動的にメール本文へ反映される仕組みを構築する。</li>
+            </ul>
+
+            <div class="diagram-wrap">
+                <p class="diagram-title">承認フローと、メール送信の流れ</p>
+                <div class="flow-row">
+                    <div class="flow-box"><h4>在庫確認・データ補完</h4><p>完了した案件</p></div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-box gray"><h4>「承認待ち」</h4><p>システム内で一度ストック（滞留）</p></div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-box"><h4>承認者が確認</h4><p>飯田氏、または2番手担当者。案件一覧と修正内容を見て、承認ボタンを押す</p></div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-box green"><h4>「承認済み」</h4><p>担当者の画面側で手配実行が可能になる</p></div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-box"><h4>手配メールの送信</h4><p>返信パターンを選択。「到着遅延日」を入力すると納期情報が本文に反映される</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7 -->
+        <section id="s7" class="section-card">
+            <div class="section-head">
+                <div class="section-bar bar-blue"></div>
+                <h2 class="section-title blue">7. 外部連携・PC・RPA・費用方針</h2>
+            </div>
+            <p class="section-intro">システムの安定稼働および開発コストの範囲を明確化するため、ハードウェア環境、既存RPAの運用状況、および開発費用の適用ルールについて確認が行われた。</p>
+
+            <p class="sub-heading">(1) 一括操作（キャンセル機能）の画面要件</p>
+            <ul class="dot-list blue-markers">
+                <li>一覧画面において、特定案件が一括で取り消し（キャンセル）となった場合、現状の画面UIには一括取り消しを実行できる操作ボタンが存在しない。</li>
+                <li>現場オペレーションの利便性を高めるため、チェックボックス選択による一括キャンセル機能の追加を検討項目として挙げる。</li>
+            </ul>
+
+            <p class="sub-heading">(2) 既存RPAの稼働課題とハードウェア制約</p>
+            <ul class="dot-list blue-markers">
+                <li>現場では、請求業務等の処理のために1台の専用PCでRPAを稼働させているが、エラーが多発している。</li>
+                <li>他業務との併用について、RPAベンダー側から「他作業を混在させた場合、正常動作の保証ができない」との回答を受けており、同一PCでの他業務の並行処理が困難な状態にある。</li>
+                <li>また、FISH&amp;CO側でPCを購入した直後であり、追加のPC調達は費用面から困難である。</li>
+                <li>当面は、飯田氏側のマンパワーによるデータ取得を継続しつつ、RPAの稼働時間帯や処理内容を再検証する。</li>
+            </ul>
+
+            <p class="sub-heading">(3) 外部連携・カスタマイズ開発の料金ルール</p>
+            <ul class="dot-list blue-markers">
+                <li>標準的なシステム連携（Outlook連携、標準CSVインポート等）は、基本プラン（初期費用10万円／月額費用1万円）の範囲内で提供される。</li>
+                <li>スタートプラン等の基本構成では、外部サービス連携が2種類までインクルード（標準包摂）されている。Outlook連携や標準CSV取り込みなどがこれに該当する。</li>
+                <li>外部連携の標準価格設定として、初期費用10万円／月額費用1万円というルールが確認されている。</li>
+                <li><strong>「別途見積もり」となる条件：</strong>
+                    <ul class="dot-list blue-markers" style="margin-top:0.5rem;">
+                        <li>外部APIの特殊な仕様に合わせた個別システム開発や、複雑な独自ロジックの作り込みが必要となる場合。連携先システムのAPI仕様に合わせて、システム側で複雑な作り込み・カスタマイズ開発が必要となる場合は、標準プラン外として別途見積もりでの対応となる。</li>
+                        <li>標準枠（2種類）の超過・特殊連携。FAX受信連携や電話連携、特殊な業界固有システム（Pブレイン（PayBrain）等）や独自のローカル環境との接続を行う場合も、別途見積もり・追加オプション扱いとなる。</li>
+                    </ul>
+                </li>
+            </ul>
+
+            <div class="diagram-wrap">
+                <p class="diagram-title">外部連携の費用：標準の範囲と、別途見積もり</p>
+                <div class="cmp-2">
+                    <div class="cmp-col blue">
+                        <h4>基本プランの範囲（標準）</h4>
+                        <ul><li>Outlook連携、標準CSVインポート等</li><li>初期費用10万円／月額費用1万円</li><li>スタートプラン等では、外部サービス連携が2種類までインクルード</li></ul>
+                    </div>
+                    <div class="cmp-col gray">
+                        <h4>別途見積もり・追加オプション</h4>
+                        <ul><li>外部APIの特殊な仕様に合わせた個別システム開発</li><li>複雑な独自ロジックの作り込み</li><li>標準枠（2種類）の超過</li><li>FAX受信連携・電話連携</li><li>特殊な業界固有システム（Pブレイン（PayBrain）等）</li><li>独自のローカル環境との接続</li></ul>
+                    </div>
+                </div>
+            </div>
+
+            <p class="sub-heading">(4) コストに対する評価</p>
+            <ul class="dot-list blue-markers">
+                <li>会議内では、この連携機能を「辞めない社員」「新人も育ててくれる仕組み」と表現している。</li>
+                <li>初期10万円／月額1万円の運用コストは、人件費や業務効率化の観点から十分に納得感のある設定であると評価されている。</li>
+            </ul>
+
+            <div class="box-red">
+                <p class="box-label">要確認：資料の記載の食い違い</p>
+                <ul class="dot-list" style="margin-bottom:0;">
+                    <li><strong>外部連携の費用：</strong>資料は、「標準的なシステム連携（Outlook連携、標準CSVインポート等）は基本プラン（初期費用10万円／月額費用1万円）の範囲内で提供される」と記録している。別の箇所では、「スタートプラン等の基本構成では、外部サービス連携が2種類までインクルード（標準包摂）されています」と「外部連携の標準価格設定として、初期費用10万円／月額費用1万円」を記録している。「基本プランの範囲内」「2種類までインクルード」「初期費用10万円／月額費用1万円」の関係は、資料に説明がない。それぞれの記載のまま載せている。</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ジェミニ回答 -->
+        <section id="gemini" class="ref-card">
+            <p class="ref-title">ジェミニ回答：ヒアリングのチェックリストと追加提案</p>
+            <p class="section-intro" style="font-size:0.85rem;">資料の後半にある、ヒアリングのチェックリストと追加提案です。資料の記載のまま載せています。</p>
+
+            <p class="sub-heading" style="margin-top:0.5rem;">ヒアリング＆開発チェックリスト</p>
+            <p class="section-intro" style="font-size:0.85rem;">次回の関係者ミーティングおよび要件定義の最終確定に向け、事前に現場および開発側で確認・整理すべきチェック項目を網羅的に取りまとめた。</p>
+
+            <p class="sub-heading">1. 飯田氏・現場オペレーション向け確認チェックリスト</p>
+            <ul class="dot-list gray-markers">
+                <li><strong>在庫一覧CSVの自動吐き出し可否：</strong>アクセスシステム等の外部DBから、リアルタイムまたは日次の在庫一覧データをCSV形式で抽出可能か。</li>
+                <li><strong>在庫データの更新頻度および更新タイミング：</strong>在庫データは1日あたり何回更新・出力されるか。また、当日ピックアップ時の欠品・入荷データ連携にタイムラグはあるか。</li>
+                <li><strong>既存RPAの稼働実態と時間帯の有効活用：</strong>請求業務等で稼働中のRPAのエラー発生原因を特定できるか。また、夜間や稼働外時間帯を他業務（在庫データ取得等）へ振り分けることは可能か。</li>
+                <li><strong>一括キャンセルの発生頻度と運用ルール：</strong>依頼済み案件が一括で取り消し・キャンセルとなる運用の発生頻度、およびキャンセル処理時の承認ルールの有無。</li>
+                <li><strong>現行目視突合の具体的作業工数：</strong>現在、1日あたり何件の案件を手動検索（商品ID、商品名、カテゴリ）で目視照合しているか。</li>
+            </ul>
+
+            <p class="sub-heading">2. システム開発・UI/UX設計向け確認チェックリスト</p>
+            <ul class="dot-list gray-markers">
+                <li><strong>編集モードおよび並列表示の画面レイアウト仕様：</strong>「依頼内容（元CSV）」と「担当者補完データ」を並列表示する際の画面配置、項目別の編集可否フラグ、および排他制御（編集ロック）の挙動仕様。</li>
+                <li><strong>必須項目判定と赤色アラートの発生ルール：</strong>赤色アラートを発生させる必須項目（商品コード、メーカー名称、有償/無償区分等）の完全な定義一覧。</li>
+                <li><strong>修正履歴ログの保存範囲と閲覧権限：</strong>ログインユーザー情報、修正日時、修正前後の比較データを保持するログDBのデータ構造、およびログ閲覧画面の設計。</li>
+                <li><strong>メール返信テンプレートと遅延日入力フォームの連動：</strong>返信パターンの分類定義、および「到着遅延日」フォーム入力値の自動文章挿入ロジック。</li>
+                <li><strong>承認権限のロール設定と通知機能：</strong>承認作業を実行できるユーザーロール（飯田氏、2番手担当者等）の設定、および承認待ち案件発生時の画面通知仕様。</li>
+            </ul>
+
+            <p class="sub-heading">業務・システム改善および営業・事業戦略上の追加提案</p>
+            <p class="section-intro" style="font-size:0.85rem;">本会議での議論を踏まえ、単なるシステム開発にとどまらず、現場の業務効率化および将来的な事業成長に寄与するための追加提案を提示する。</p>
+
+            <p class="sub-heading">1. システム・運用改善提案</p>
+            <ul class="dot-list gray-markers">
+                <li><strong>「欠品管理特化型」自動照合運用の完全移行：</strong>依頼CSVと在庫一覧CSVを一括自動照合し、「在庫あり」案件はシステムが自動で「在庫確認OK」へ移行させる。担当者は「欠品・手配が必要な少数案件」の例外処理のみにリソースを集中させる「欠品管理特化型」運用への完全移行を提案する。</li>
+                <li><strong>メール返信の完全フォーム化による人的事故の撲滅：</strong>メール本文の手入力および外部からのコピペ操作を完全に遮断し、システム画面上の選択肢と遅延日フォーム入力のみで送信メールを自動生成する。これにより、社内向けメモの誤送信事故を物理的に防ぐ。</li>
+                <li><strong>一括操作UI（キャンセル・ステータス一括変更）の標準実装：</strong>一覧画面上にチェックボックス選択による「一括取り消し」および「一括承認依頼」を実行できる共通操作バーを設置し、複数案件の処理工数を削減する。</li>
+            </ul>
+
+            <p class="sub-heading">2. 営業・事業戦略上の活用提案</p>
+            <ul class="dot-list gray-markers">
+                <li><strong>メーカー向け営業支援へのデータ二次活用：</strong>システム上でリアルタイムに蓄積される在庫・手配データを早期に分析・把握し、メーカー側の余剰棚卸し削減提案や、季節ごとのレシピ・おすすめメニューと連動したメーカー向け営業提案のデータ基盤として二次活用する。</li>
+                <li><strong>親会社（レッドロブスター）等他ブランドへのダッシュボード横展開：</strong>本バックオフィス管理ダッシュボードの標準化・モデル化が完了した段階で、親会社であるレッドロブスターや他グループ事業の物流・在庫管理フローへ本仕組みをパッケージとして横展開し、グループ全体の物流オペレーション効率を高める。</li>
+            </ul>
+
+            <div class="box-gray">
+                <p class="box-label">Claudeが気になった点（資料の記載から拾った事実のみ）</p>
+                <ul class="dot-list gray-markers" style="margin-bottom:0;">
+                    <li><strong>「アクセス（Access）システム」：</strong>第5章と、上のチェックリストに出てくる。何を指すのか、資料に書かれていない。原文のまま載せている。</li>
+                    <li><strong>「2番手担当者」：</strong>承認者（飯田氏、または2番手担当者）として出てくる。誰を指すのか、資料に書かれていない。</li>
+                    <li><strong>「親会社（レッドロブスター）」：</strong>上の追加提案に「親会社であるレッドロブスター」と書かれている。第1章では、レッドロブスターをFISH&amp;COのクライアントとして載せている。この提案の文は、資料の記載のまま載せている。</li>
+                </ul>
+            </div>
+        </section>
+
+        <footer class="page-footer">
+            <p>&copy; 2026 TKW Project Team. All Rights Reserved.</p>
+        </footer>
+    </div>
+</div>
+<script>
+    const links = document.querySelectorAll('.sidebar-link');
+    const sections = document.querySelectorAll('section[id]');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const id = entry.target.getAttribute('id');
+                links.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === '#' + id) link.classList.add('active');
+                });
+            }
+        });
+    }, { threshold: 0.2 });
+    sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
